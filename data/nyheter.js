@@ -107,6 +107,69 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2027-01-01-fjadrarna-som-lar-sig",
+    date: "2027-01-01",
+    title: "Fjädrar som ändrar sin styvhet när de skakas kan lära sig av omgivningen, helt utan el",
+    deck: "Forskare vid Stanford University har byggt en fjäder med en liten pendel, en spärrhake och en elastisk ring. Den blir omväxlande styvare och mjukare när den skakas, men bara när en bestämd ände skakas mer än den andra. I datorsimuleringar kunde ett litet nätverk av sådana fjädrar hitta ett dolt mönster i slumpmässiga skakningar.",
+    category: "Mekanik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2027-01-01-fjadrarna-som-lar-sig.jpg",
+    imageAlt: "Illustration av tre små vita mekanismer med orange pendlar, kugghjul och blå elastiska ringar som är sammankopplade med metallkulor på ett ljust träbord. En av kulorna sitter på ett litet motordrivet bord som skakar den.",
+    imageCredit: "Illustration: Fysiklabbet (AI-genererad)",
+    tags: ["mekanik", "fjäder", "hookes lag", "fjäderkonstant", "styvhet", "pendel", "spärrhake", "svängningar", "fas", "friktion", "självlärande material", "neurala nätverk", "synaps", "oövervakad inlärning", "metamaterial", "stanford", "physical review e"],
+    sources: [
+      { name: "Physics Magazine: Mechanical Device Learns from Environment (17 december 2026)", url: "https://physics.aps.org/articles/v19/176" },
+      { name: "Physical Review E: den publicerade studien", url: "https://doi.org/10.1103/23wf-kb12" },
+      { name: "arXiv: förtrycket av studien (öppet)", url: "https://arxiv.org/abs/2304.08711" },
+      { name: "Prakash Lab, Stanford University: Self-learning Mechanical Circuits", url: "https://prakashlab.stanford.edu/projects/self-learning-mechanical-circuits" }
+    ],
+    research: {
+      citation: "V. P. Patil, I. Ho och M. Prakash, ”Self-learning mechanical circuits”, Physical Review E 114, 054211 (9 november 2026), DOI 10.1103/23wf-kb12",
+      url: "https://doi.org/10.1103/23wf-kb12"
+    },
+    larare: {
+      moment: [
+        { label: "Hookes lag", href: "katalog.html?id=fy2-2.1" },
+        { label: "Fjäderenergi och kopplade fjädrar", href: "katalog.html?id=fy2-2.2" },
+        { label: "Harmonisk svängning", href: "katalog.html?id=fy2-2.3" },
+        { label: "Resonans", href: "katalog.html?id=fy2-2.6" },
+        { label: "Friktion", href: "katalog.html?id=fy1-3.6" }
+      ],
+      fragor: [
+        "Fjädern har inget batteri, men ringen vrids ändå, trots friktionen i kugghjulen och spärrhaken. Varifrån kommer energin, och vad borde hända med utslaget i fjäderns fria ände när fjädern blir styvare?",
+        "Fjäderkonstanten kunde variera från omkring 35 till drygt 110 N/m. Hur långt dras fjädern ut av kraften 0,20 N vid de två ytterlägena? Använd $F = k \\cdot \\Delta l$.",
+        "I simuleringarna hittade nätverket rätt mönster i 83 % av försöken, men bara i 62 % när mönstret bytts ut. Varför kan det vara svårare att lära om än att lära från början, för fjädrar och för människor?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'En vanlig fjäder är lika styv i morgon som i dag. Dras den ut dubbelt så långt blir kraften dubbelt så stor, $F = k \\cdot \\Delta l$, och så länge den inte dras ut för långt ändras fjäderkonstanten $k$ inte, hur mycket fjädern än används. Levande vävnad fungerar inte så. Ett skelett som belastas blir starkare, och i hjärnan förstärks kopplingarna mellan nervceller som används ofta. Nu har Vishal Patil, Ian Ho och Manu Prakash vid Stanford University i USA byggt en fjäder som ändrar sin egen styvhet när den skakas, men bara när en bestämd ände skakas mer än den andra. Studien publicerades i november i tidskriften <em>Physical Review E</em>.' },
+
+      { type: 'h2', text: 'En fjäder med huvud och svans' },
+      { type: 'p', html: 'Forskarna kallar konstruktionen en adaptiv riktad fjäder. Själva fjädringen kommer från en elastisk ring som är tjockare på vissa ställen än på andra. När ringen trycks ihop beror styvheten på hur den är vriden. I forskarnas mätningar varierade fjäderkonstanten från omkring 35 till drygt 110&nbsp;N/m, och den går upp och ned fyra gånger på ett helt varv. Ringen sitter i en ram med fyra leder, och från ramen hänger en liten pendel. En spärrhake, samma sorts mekanism som gör att en spärrnyckel bara drar åt ett håll, gör att ringen bara kan vridas åt ena hållet.' },
+      { type: 'p', html: 'Fjäderns två ändar kallas huvud och svans. Skakas svansen mer än huvudet svänger pendeln i fas med att fjädern dras ut och trycks ihop. Skakas huvudet mer svänger pendeln i motfas. Pendeln driver spärrhjulet bara när den svänger åt ena hållet, och en uppsättning kugghjul släpper bara fram rörelsen när fjädern samtidigt dras ut. Ringen vrids alltså bara när båda villkoren gäller på en gång, och det händer bara när svansen skakas mest.' },
+      { type: 'p', html: 'I försöken skakade forskarna ena änden med ett motordrivet bord och lät den andra röra sig fritt. När svansen skakades vreds ringen, och eftersom styvheten går upp och ned med vinkeln blev fjädern omväxlande styvare och mjukare. När huvudet skakades i stället stod ringen still. Energin som vrider ringen tas från skakningen själv. Fjädern har varken batteri eller motor.' },
+
+      { type: 'h2', text: 'Styvheten blir ett minne' },
+      { type: 'p', html: 'Idén kommer från hjärnan. Där lär sig nervcellerna genom att kopplingarna mellan dem, synapserna, blir starkare eller svagare. I de neurala nätverk som används inom artificiell intelligens motsvaras kopplingarna av tal som kallas vikter, och det är vikterna som ändras när nätverket tränas. Men vikterna finns bara i datorn. ”De har ingen fysisk form och motsvarar inte någon fysikalisk storhet”, säger Manu Prakash till <em>Physics Magazine</em>. I fjädrarna är det styvheten som är vikten.' },
+      { type: 'p', html: 'Att fjädern bara reagerar åt ena hållet är också lånat från biologin. Hur mycket en synaps förstärks beror på hur aktiva nervcellerna på var sin sida om den är i förhållande till varandra. ”Riktningen är avgörande när man vill förstå självlärande”, säger Prakash.' },
+      { type: 'p', html: 'Forskarna kopplade sedan ihop tre eller fyra fjädrar till små kretsar. En av knutpunkterna skakades fram och tillbaka med en amplitud på omkring en centimeter, ungefär tre gånger per sekund, och resten av kretsen var helt mekanisk. Fjädrarnas styvhet ändrades och vissa stannade på bestämda värden. Vändes en enda fjäder åt andra hållet blev förloppet helt annorlunda. En datormodell som bygger på Newtons andra lag, med fjäderkrafter, friktion och pendlarnas rörelse, återgav hur snabbt styvheten ändrades i försöken, utan att några parametrar behövde justeras i efterhand.' },
+
+      { type: 'h2', text: 'Ett dolt mönster i bruset' },
+      { type: 'p', html: 'Att kretsarna kan lära sig något visade forskarna med simuleringar. Tre fjädrar fästes i en gemensam punkt, och deras andra ändar skakades med slumpmässiga amplituder. Amplituderna varierade inte oberoende av varandra utan följde ett dolt mönster, där vissa ändar var mer inblandade i variationerna än andra. Efter en stund var fjädrarna ordnade efter mönstret, med den styvaste fjädern i den ände som var mest inblandad och den mjukaste i den som var minst inblandad. Det lyckades i 83&nbsp;procent av 200 försök. Den som bara tittar på en enda omgång skakningar gissar rätt ordning i 24&nbsp;procent av fallen.' },
+      { type: 'p', html: 'När mönstret byttes ut mitt i simuleringen lärde sig kretsen det nya i 62&nbsp;procent av försöken. Det är svårare, eftersom fjädrarna först måste glömma det gamla. Nätverket behövde inget facit och ingen som talade om vad som var rätt, vilket kallas oövervakad inlärning. I simuleringar av större nätverk fördelade fjädrarna dessutom belastningen jämnare än ett nätverk av vanliga fjädrar, så att fjädrarna i genomsnitt töjdes mindre.' },
+
+      { type: 'h2', text: 'Långt kvar till smarta material' },
+      { type: 'p', html: 'Forskare som inte deltagit i studien är positiva. ”Det är ett mycket intressant angreppssätt, helt utan elektronik och biokemi”, säger fysikern Corentin Coulais vid Amsterdams universitet till <em>Physics Magazine</em>. Lauren Altman vid University of Pennsylvania kallar arbetet ett viktigt steg mot system som kan lära sig utan vanliga datorer. Coulais varnar samtidigt för att stora nätverk kan bli svårhanterliga, men menar att det kanske räcker med en handfull fjädrar för att bygga mjuka robotar som anpassar sig efter omgivningen.' },
+      { type: 'p', html: 'Än så länge är varje fjäder en ganska invecklad mekanism med pendel, kugghjul och spärrhake, och mönstersökningen är bara visad i simuleringar där alla skakningar har samma frekvens. Forskarna vill nu göra mekanismen mindre och arbetar också med att föra över idén till molekylnivå, i material som anpassar sig efter hur de används. ”Det kommer att ta år, men ingenting säger att sådana här idéer inte fungerar hela vägen ned”, säger Prakash.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Fjäderkonstanten anger hur stor kraft som krävs per meter som fjädern dras ut. Med $k = 35\\ \\mathrm{N/m}$ drar kraften 0,20&nbsp;N ut fjädern 5,7&nbsp;mm, med $k = 110\\ \\mathrm{N/m}$ bara 1,8&nbsp;mm.',
+        'Två svängningar med samma frekvens är i fas när de når sitt största utslag åt samma håll samtidigt, och i motfas när den ena når sitt största utslag åt ena hållet samtidigt som den andra når sitt största utslag åt det andra.',
+        'Studien skickades in till tidskriften i januari 2024 och publicerades efter granskning i november 2026.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-31-stormen-som-bromsade-satelliten",
     date: "2026-12-31",
     title: "En liten satellit mätte hur solstormarna 2024 bromsade den",

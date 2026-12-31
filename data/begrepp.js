@@ -6257,6 +6257,30 @@ window.BEGREPP = [
       { type: 'p', html: 'Metoden används i dag för att räkna fram egenskaper hos allt från läkemedel till nya material för batterier och solceller. Med den kan man till exempel hitta den form som ger molekylen lägst energi och räkna ut hur dess atomer svänger. Walter Kohn fick Nobelpriset i kemi 1998 för att ha utvecklat metoden.' }
     ]
   },
+  {
+    id: 'synaps',
+    term: 'Synaps',
+    former: ['synaps', 'synapsen', 'synapser', 'synapserna'],
+    kort: 'Kontaktstället mellan två nervceller, där en signal går över från den ena till den andra. Synapser som används ofta blir starkare, och det är en av grunderna för att vi kan lära oss och minnas.',
+    relaterade: ['neuralt-natverk'],
+    body: [
+      { type: 'p', html: 'Hjärnan består av omkring 86&nbsp;miljarder nervceller. Varje nervcell har långa utskott som når fram till andra nervceller, och där de möts finns en synaps. Nervcellerna sitter oftast inte ihop där, utan det finns en mycket smal spalt mellan dem. När en elektrisk signal når fram till spalten släpper den första cellen ut små mängder signalämnen som tar sig över till nästa cell och kan få den att skicka en egen signal vidare.' },
+      { type: 'p', html: 'Synapserna är inte lika starka. Vissa för signalen vidare lätt, andra knappt alls, och styrkan kan ändras. Används en koppling ofta blir den starkare, och kopplingar som sällan används blir svagare. Hur mycket en synaps förändras beror på hur aktiva de två nervcellerna på var sin sida är i förhållande till varandra, till exempel vilken av dem som skickar sin signal först. På det sättet sparas erfarenheter i hjärnan som ett mönster av starka och svaga kopplingar.' },
+      { type: 'p', html: 'Idén har lånats av datavetenskapen. I ett neuralt nätverk motsvaras synapserna av tal, vikter, som ändras när nätverket tränas. Forskare har också försökt bygga fysiska föremål som fungerar på liknande sätt, till exempel elektriska komponenter vars motstånd ändras med strömmen som gått igenom dem och fjädrar vars styvhet ändras när de skakas.' }
+    ]
+  },
+  {
+    id: 'oovervakad-inlarning',
+    term: 'Oövervakad inlärning',
+    former: ['oövervakad inlärning', 'oövervakade inlärningen', 'oövervakad maskininlärning'],
+    kort: 'När ett system lär sig hitta mönster i data utan att någon talar om vilka svar som är rätt. Systemet får bara själva datan och måste upptäcka strukturen på egen hand.',
+    relaterade: ['maskininlarning', 'neuralt-natverk'],
+    body: [
+      { type: 'p', html: 'Tänk dig att du får en hög med tusen fotografier av djur, utan några namn på. Ingen har sagt vilka som är katter och vilka som är hundar. Ändå skulle du snart kunna sortera dem i högar efter vad som liknar vad. Det är oövervakad inlärning: att hitta grupper och samband i något utan facit.' },
+      { type: 'p', html: 'Motsatsen kallas övervakad inlärning. Där får systemet både exemplen och de rätta svaren, till exempel tusen bilder som var och en är märkt katt eller hund, och lär sig genom att jämföra sina gissningar med svaren. Det fungerar bra, men kräver att någon först har märkt alla exempel. Oövervakad inlärning klarar sig utan det och används för att hitta mönster som ingen visste fanns, till exempel grupper av stjärnor med liknande rörelser eller kunder med liknande köpvanor.' },
+      { type: 'p', html: 'Levande varelser lär sig ofta på det här sättet: de anpassar sig efter det de utsätts för utan att någon rättar dem. Därför försöker forskare också bygga material och mekanismer som lär sig oövervakat, genom att deras egenskaper ändras av sig själva efter de krafter och signaler som omgivningen ger.' }
+    ]
+  },
 ];
 
 

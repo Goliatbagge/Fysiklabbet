@@ -1,0 +1,28 @@
+03:15:01  [idag] === Nyhetsjobb: start (2026-12-31) ===
+03:15:05  [idag] Dagens nyhet finns (förberedd i går).
+03:15:05  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-31) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:28:45  [idag] Artikeln till 1 januari 2027 är skriven, granskad och committad på grenen `nyhetsjobb` (commit `54109e15`). Den är inte pushad och inget mejl är skickat, som uppdraget sa.
+03:28:45  [idag] 
+03:28:45  [idag] **Rubrik:** ”Fjädrar som ändrar sin styvhet när de skakas kan lära sig av omgivningen, helt utan el” (Mekanik, id `2027-01-01-fjadrarna-som-lar-sig`).
+03:28:45  [idag] 
+03:28:45  [idag] - **Nyheten:** Patil, Ho och Prakash vid Stanford har byggt en fjäder med en pendel, en spärrhake och en elastisk ring. Fjädern blir omväxlande styvare och mjukare, men bara när en bestämd ände skakas mer än den andra. I simuleringar hittade små nätverk av sådana fjädrar ett dolt mönster i slumpmässiga skakningar i 83 % av försöken. Studien är publicerad efter granskning i Phys. Rev. E 114, 054211 (9 november 2026). Jag läste förtrycket på arXiv i fulltext, och citaten kommer från Physics Magazine.
+03:28:45  [idag] - **Varför den här:** dagen före (2026-12-31) handlade om rymdväder, och mekanik var det senast 24 december. Kattens spinnande är märkt som veckans brevteaser i kön och får inte publiceras förrän brevet gått ut söndag, så den rördes inte. Provrörsplasket fanns redan publicerat.
+03:28:46  [idag] - **Granskning:** båda granskarna ville först ha rättelser. Den viktigaste var ett räkneexempel där fjädern drogs ut 5,7 cm, vilket inte går för en mekanism som bara är några centimeter stor. Kraften ändrades därför från 2,0 N till 0,20 N, så att förlängningen blir 5,7 mm respektive 1,8 mm. Faktarutans definition av fas var också fel och är omskriven. Efter två efterkontroller godkände båda. Allt står i `granskningar.md`.
+03:28:46  [idag] - **Bild:** en AI-genererad illustration. Fotot av fjädern i förtrycket har licensen CC BY-NC-ND, och Physics Magazines bild har ingen fri licens.
+03:28:46  [idag] - **Ordlistan:** två nya begrepp, synaps och oövervakad inlärning.
+03:28:46  [idag] - **Kontroller:** `verify-navigation`, `verify-begrepp`, `verify-nyheter-matte` och `verify-sprak` gick igenom utan fel. Delningssidan är byggd, och förhandsvisningen visar artikeln och bilden rätt. Artikeln kommer med i `feed.xml` och `sitemap.xml` först när de byggs om efter midnatt.
+03:28:46  [idag] - **Loggar:** `publicerat.md`, `ko.md` (två nya uppslag) och `granskningar.md` är uppdaterade.
+03:28:46  [idag] 
+03:28:46  [idag] Bygget skrev om hundratals andra filer med bara ändrade radslut. De togs inte med i committen och är återställda.
+03:28:46  [idag] Claude avslutade med kod 0
+03:28:52  [idag] Pushat till main.
+03:28:53  [idag] Artikel 2027-01-01 pushad: 2027-01-01-fjadrarna-som-lar-sig
+03:30:23  [idag] https://fysiklabbet.se/nyheter.html?forhand=2027-01-01-fjadrarna-som-lar-sig
+03:30:23  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2027-01-01).
+03:30:23  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:31:13  [idag] Granskningsmejlet för artikeln 2027-01-01 är skickat till dig, och kvittofilen är skriven.
+03:31:14  [idag] Claude avslutade med kod 0
+03:31:14  [idag] Mejlet till ägaren är skickat.
+03:31:14  [idag] === Nyhetsjobb: slut ===

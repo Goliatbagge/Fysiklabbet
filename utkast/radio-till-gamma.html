@@ -172,7 +172,7 @@ main#steg { position: relative; z-index: 2; }
   <a class="marke" href="../index.html"><span class="prick"></span><span><b>Fysiklabbet</b><span class="lang"> · Från radio till gamma</span></span></a>
   <div class="topp-knappar">
     <button class="vaxel" id="musikKnapp" aria-pressed="false" title="Lugn musik i bakgrunden" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span class="text">Musik</span></button>
-    <button class="vaxel" id="ljudKnapp" aria-pressed="false" title="Hör vågen: tonen följer frekvensen"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="text">Hör vågen</span></button>
+    <button class="vaxel" id="ljudKnapp" aria-pressed="false" title="Frekvensen omgjord till en ton du kan höra"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="text">Hör vågen</span></button>
     <button class="vaxel" id="faltKnapp" aria-pressed="true" title="Visa eller dölj det magnetiska fältet"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/><path d="M4 18l4-2 4 2 4-2 4 2" opacity=".6"/></svg><span class="text">Magnetiskt fält</span></button>
   </div>
 </header>
@@ -223,75 +223,75 @@ const JONISERING = 13.6;    // eV, väteatomens joniseringsenergi
 const STOPP = [
   { id: 'intro' },
   { id: 'grimeton', namn: 'Grimeton', kort: 'Grimeton', omrade: 'Radiovåg', kicker: 'Radiovåg, mycket låg frekvens',
-    giv: 'f', v: 17.2e3, farg: '#5fd4c0', jamfor: 'Som 165 fotbollsplaner', mark: 'Följer jordytan', markOk: null,
-    ingress: 'Utanför Varberg står en radiosändare från 1924, i dag ett världsarv. Dess våg är 17 kilometer lång. Varje år på Alexandersondagen sänder den fortfarande morsekod på 17,2 kHz, och radioamatörer över hela världen lyssnar.',
-    anv: ['Sändaren byggdes för att skicka telegram över Atlanten. Antennen är en 2,2 kilometer lång tråd som hänger mellan sex torn, vart och ett 127 meter högt. Ändå är den kort jämfört med våglängden.', 'Så långa vågor följer jordens krökning och studsar mot jonosfären, joniserad luft högt upp i atmosfären. De tränger också några meter ned i havsvatten, och därför används vågor med mycket låg frekvens fortfarande för att nå ubåtar.'],
-    mer: ['Alexandersongeneratorn är ingen elektronik utan en maskin: en tung rotor som snurrar så snabbt att växelspänningen får frekvensen 17,2 kHz direkt.', 'Fotonerna i den här vågen har så lite energi att de inte går att märka en och en. Vågen beter sig i allt som en klassisk våg, och det är först längre fram på resan som fotonerna börjar spela roll.'] },
+    giv: 'f', v: 17.2e3, farg: '#5fd4c0', jamfor: 'Som 166 fotbollsplaner på rad', mark: 'Nej', markOk: false,
+    ingress: 'Utanför Varberg står en radiosändare från 1924, i dag ett världsarv. Dess våg är 17 kilometer lång. De flesta år sänder den fortfarande morsekod på 17,2 kHz på Alexandersondagen i början av juli, och radioamatörer i många länder lyssnar.',
+    anv: ['Sändaren byggdes för att skicka telegram över Atlanten. Antennen är 2,2 kilometer lång och består av åtta ledningar som hänger mellan sex torn, vart och ett 127 meter högt. Ändå är den kort jämfört med våglängden.', 'Så långa vågor följer jordens krökning och studsar mot jonosfären, joniserad luft högt upp i atmosfären. De tränger också några meter ned i havsvatten, och därför används vågor med mycket låg frekvens fortfarande för att nå ubåtar.'],
+    mer: ['Alexandersongeneratorn är ingen elektronik utan en maskin: en tung rotor med 488 spår som snurrar 2 115 varv i minuten. Varje spår ger en svängning, och då blir frekvensen 17,2 kHz.', 'Fotonerna i den här vågen har så lite energi att de inte går att märka en och en. Vågen beter sig i allt som en klassisk våg, och det är först längre fram på resan som fotonerna börjar spela roll.'] },
   { id: 'fm', namn: 'FM-radio', kort: 'FM-radio', omrade: 'Radiovåg', kicker: 'Radiovåg',
     giv: 'f', v: 100e6, farg: '#57c8d8', jamfor: 'Längre än en vuxen människa', mark: 'Ja', markOk: true,
     ingress: 'Ställ in radion på 100 MHz så tar antennen emot en våg som är tre meter lång. Vågen går genom väggar och böjer av runt hus, och därför fungerar radion även inomhus.',
-    anv: ['FM-bandet går från 87,5 till 108 MHz. En antenn tar emot bäst när den är ungefär en halv eller en fjärdedels våglängd lång, och därför är en bilantenn för FM cirka 75 centimeter.', 'Tv, flygradio och mobilnät använder samma del av spektrumet men andra frekvenser.'],
+    anv: ['FM-bandet går från 87,5 till 108 MHz. En antenn tar emot bäst när den är ungefär en halv eller en fjärdedels våglängd lång, och därför är en bilantenn för FM cirka 75 centimeter.', 'Flygradio och digitalradio (DAB) använder också radiovågor med några meters våglängd. Mobilnäten har högre frekvens, och deras vågor räknas som mikrovågor.'],
     mer: ['I sändarens antenn svänger elektroner fram och tillbaka hundra miljoner gånger per sekund. Laddningar som accelererar sänder ut elektromagnetiska vågor, och vågen får samma frekvens som laddningarnas svängning.', 'När vågen når mottagarens antenn gör den samma sak baklänges: vågens elektriska fält får elektronerna i antennen att svänga i samma takt, och radion förstärker den svaga strömmen.'] },
   { id: 'mikro', namn: 'Mikrovågs&shy;ugnen', kort: 'Mikrovågor', omrade: 'Mikrovåg', kicker: 'Mikrovåg',
-    giv: 'f', v: 2.45e9, farg: '#6fb7ff', jamfor: 'Lika lång som en mobil', mark: 'Ja', markOk: true,
+    giv: 'f', v: 2.45e9, farg: '#6fb7ff', jamfor: 'Lite kortare än en mobil', mark: 'Ja', markOk: true,
     ingress: 'Mikrovågsugnen fylls av en våg som är 12 centimeter lång. Vattenmolekylerna i maten vrids fram och tillbaka av vågens elektriska fält, och rörelsen blir värme.',
     anv: ['Wifi och Bluetooth sänder på nästan samma frekvens, 2,4 GHz.', 'Luckan har ett metallnät med hål som är några millimeter stora. Hålen är mycket mindre än våglängden, så mikrovågorna stängs inne. Ljuset har en mycket kortare våglängd och tar sig ut genom hålen, och därför kan du se maten.'],
-    mer: ['Du kan mäta ljusets hastighet med en chokladkaka. Ta ut den snurrande tallriken och värm chokladen i några sekunder. I ugnen bildas en stående våg, och chokladen smälter först i bukarna, där fältet är starkast.', 'Avståndet $d$ mellan två smälta fläckar är en halv våglängd, cirka 6 centimeter. Då är $\\lambda = 2d$, och ljusets hastighet blir $c = f \\cdot \\lambda = f \\cdot 2d$.'] },
-  { id: 'cmb', namn: 'Bakgrunds&shy;strålningen', kort: 'Bakgrunden', omrade: 'Mikrovåg', kicker: 'Mikrovåg från universums början',
+    mer: ['Du kan mäta ljusets hastighet med en chokladkaka. Ta ut den snurrande tallriken och värm chokladen i några sekunder. I ugnen bildas en stående våg, och chokladen smälter först i bukarna, där fältet är starkast.', 'Avståndet $d$ mellan två närliggande smälta fläckar är ungefär en halv våglängd, cirka 6 centimeter. Då är $\\lambda = 2d$, och ljusets hastighet blir $c = f \\cdot \\lambda = f \\cdot 2d$.'] },
+  { id: 'cmb', namn: 'Bakgrunds&shy;strålningen', kort: 'Bakgrunden', omrade: 'Mikrovåg', kicker: 'Mikrovåg från det unga universum',
     giv: 'lam', v: 1.06e-3, farg: '#8e9cff', jamfor: 'Som ett sandkorn', mark: 'Delvis', markOk: null, lang: true,
-    ingress: 'Från alla håll på himlen kommer en svag strålning som är starkast vid ungefär en millimeter. Det är det äldsta ljus som finns, utsänt när universum var 380 000 år gammalt.',
-    anv: ['Strålningen upptäcktes av en slump 1965, när Arno Penzias och Robert Wilson inte blev av med ett brus i sin antenn, vart de än riktade den.', 'När strålningen sändes ut var universum en het gas med temperaturen cirka 3 000 K, och strålningen var infraröd och rödaktigt ljus. Universums utvidgning har sedan dess sträckt ut våglängden ungefär 1 100 gånger.'],
-    mer: ['Strålningen har samma spektrum som en svart kropp med temperaturen 2,725 K. Wiens förskjutningslag ger våglängden där den är starkast:', '$$\\lambda_\\mathrm{max} = \\dfrac{2{,}8978 \\cdot 10^{-3}}{2{,}725} \\approx 1{,}06 \\cdot 10^{-3}\\ \\mathrm{m}$$', 'Vattenånga i luften tar upp en del av strålningen, så de bästa mätningarna görs från satelliter eller från torra högplatåer.'] },
+    ingress: 'Från alla håll på himlen kommer en svag strålning som är starkast vid ungefär en millimeter. Det är det äldsta ljus vi kan se, utsänt när universum var 380 000 år gammalt.',
+    anv: ['Strålningen upptäcktes av en slump 1964, när Arno Penzias och Robert Wilson inte blev av med ett brus i sin antenn, vart de än riktade den.', 'När strålningen sändes ut var universum en het gas med temperaturen cirka 3 000 K, och strålningen var infraröd och rödaktigt ljus. Universums utvidgning har sedan dess sträckt ut våglängden ungefär 1 100 gånger.'],
+    mer: ['Strålningen har samma spektrum som en svart kropp med temperaturen 2,725 K. Wiens förskjutningslag ger våglängden där den är starkast:', '$$\\lambda_\\mathrm{max} = \\dfrac{2{,}8978 \\cdot 10^{-3}}{2{,}725} \\approx 1{,}06 \\cdot 10^{-3}\\ \\mathrm{m}$$', 'Vattenånga i luften tar upp en del av strålningen, så de bästa mätningarna görs från satelliter eller från torra högplatåer.', 'Räknar man i stället hur stark strålningen är vid varje frekvens ligger toppen vid 160 GHz.'] },
   { id: 'kropp', namn: 'Din kropp', kort: 'Din kropp', omrade: 'Infrarött', kicker: 'Infraröd värmestrålning',
     giv: 'lam', v: 9.47e-6, farg: '#ff7a4d', jamfor: 'Lite större än en röd blodkropp', mark: 'Delvis', markOk: null,
     ingress: 'Du lyser också. Huden har temperaturen cirka 33 °C och sänder ut infraröd strålning som är starkast vid 9,5 mikrometer. Ögat ser den inte, men en värmekamera gör det.',
     anv: ['Värmekameror används för att hitta var ett hus läcker värme, för att söka efter människor i mörker och av brandmän som letar genom rök.', 'Allt som har en temperatur sänder ut sådan strålning. Ju varmare föremålet är, desto kortare är våglängden där strålningen är starkast.'],
-    mer: ['Huden har temperaturen $T \\approx 306\\ \\mathrm{K}$. Wiens förskjutningslag ger', '$$\\lambda_\\mathrm{max} = \\dfrac{2{,}8978 \\cdot 10^{-3}}{306} \\approx 9{,}47 \\cdot 10^{-6}\\ \\mathrm{m}$$', 'Mellan 8 och 14 mikrometer finns ett fönster där atmosfären släpper igenom strålningen. Genom det fönstret strålar jorden ut värme mot rymden, och det är just där växthusgaserna stänger till.'] },
+    mer: ['Huden har temperaturen $T \\approx 306\\ \\mathrm{K}$. Wiens förskjutningslag ger', '$$\\lambda_\\mathrm{max} = \\dfrac{2{,}8978 \\cdot 10^{-3}}{306} \\approx 9{,}47 \\cdot 10^{-6}\\ \\mathrm{m}$$', 'Mellan 8 och 14 mikrometer finns ett fönster där atmosfären släpper igenom strålningen. Genom det fönstret strålar en del av jordens värme rakt ut i rymden. Vid många andra infraröda våglängder tar växthusgaser som vattenånga och koldioxid upp strålningen.'] },
   { id: 'fjarr', namn: 'Fjärr&shy;kontrollen', kort: 'Fjärrkontroll', omrade: 'Infrarött', kicker: 'Nära infrarött',
-    giv: 'lam', v: 940e-9, farg: '#e0405e', jamfor: 'Halva längden av en bakterie', mark: 'Ja', markOk: true,
+    giv: 'lam', v: 940e-9, farg: '#e0405e', jamfor: 'Halva längden av en bakterie', mark: 'Delvis', markOk: null,
     ingress: 'När du trycker på fjärrkontrollen blinkar en lysdiod med infrarött ljus på 940 nanometer, alldeles utanför det ögat kan se. Rikta den mot mobilens kamera, så syns blinkningarna ofta som ett lila sken.',
-    anv: ['Internettrafiken i optiska fibrer skickas som pulser av nära infrarött ljus, oftast på 1 550 nanometer. Nattkameror och ansiktsigenkänning i mobiler arbetar i samma område.'],
+    anv: ['Internettrafiken i optiska fibrer skickas som pulser av nära infrarött ljus, till exempel på 1 310 eller 1 550 nanometer. Nattkameror och ansiktsigenkänning i mobiler arbetar i samma område.'],
     mer: ['En kamerasensor av kisel reagerar på ljus ända upp till cirka 1 100 nanometer, långt bortom det ögat ser. Många kameror har ett filter som tar bort det infraröda, men det släpper ofta igenom lite, och därför syns blinkningarna.', 'Ögat ser inte 940 nanometer eftersom fotonerna har för lite energi för att få ljuskänsliga molekyler i näthinnan att ändra form.'] },
   { id: 'rod', namn: 'Rött ljus', kort: 'Rött', omrade: 'Synligt ljus', kicker: 'Synligt ljus',
     giv: 'lam', v: 650e-9, farg: '#ff3320', synlig: true, jamfor: 'En hundradel av ett hårstrå', mark: 'Ja', markOk: true,
-    ingress: 'Nu ser du vågen. Rött ljus från en laserpekare har våglängden 650 nanometer. Hela regnbågen ryms mellan cirka 380 och 740 nanometer, en smal remsa i ett väldigt spektrum.',
-    anv: ['Rött ljus har lägst energi per foton av allt synligt ljus. Det räcker ändå för att få de röda tapparna i ögat att reagera: en foton tas upp av en molekyl i tappen, molekylen ändrar form, och en nervsignal går till hjärnan.'],
-    mer: ['En laser sänder ut ljus med en enda våglängd. Vanligt vitt ljus innehåller i stället alla synliga våglängder på en gång, och ett prisma eller en regndroppe delar upp dem eftersom brytningen beror på våglängden.', 'Lägg märke till hur smalt det synliga området är: från 740 till 380 nanometer krymper våglängden inte ens till hälften.'] },
+    ingress: 'Nu ser du vågen. Rött ljus från en laserpekare har våglängden 650 nanometer. Hela regnbågen ryms mellan ungefär 400 och 700 nanometer, en smal remsa i ett väldigt spektrum.',
+    anv: ['Rött ljus har lägst energi per foton av allt synligt ljus. Det räcker ändå för att få de röda tapparna i ögat att reagera: en foton tas upp av en molekyl i tappen, molekylen ändrar form, och när tillräckligt många fotoner har tagits upp går en signal till hjärnan.'],
+    mer: ['En laser sänder ut ljus med nästan en enda våglängd. Vanligt vitt ljus innehåller i stället alla synliga våglängder på en gång, och ett prisma eller en regndroppe delar upp dem eftersom brytningen beror på våglängden.', 'Lägg märke till hur smalt det synliga området är: från 700 till 400 nanometer krymper våglängden inte ens till hälften.'] },
   { id: 'gron', namn: 'Grönt ljus', kort: 'Grönt', omrade: 'Synligt ljus', kicker: 'Synligt ljus',
     giv: 'lam', v: 555e-9, farg: '#86ff3a', synlig: true, jamfor: 'En fjärdedel av en bakterie', mark: 'Ja', markOk: true,
-    ingress: 'Vid 555 nanometer är ögat som känsligast. Ett grönt ljus ser starkare ut än ett rött eller ett blått som har samma effekt. Solljuset är också starkt i just den här delen av spektrumet.',
-    anv: ['Därför uppfattas en grön laserpekare som mycket starkare än en röd med samma effekt.', 'Växter ser gröna ut av motsatt skäl: klorofyllet tar upp det röda och det blå ljuset och reflekterar det gröna.'],
-    mer: ['Att ögat är som känsligast där solljuset är starkt är ingen slump. Ögonen har utvecklats för det ljus som finns omkring oss, och atmosfären släpper igenom just det synliga området nästan helt.'] },
+    ingress: 'I dagsljus är ögat som känsligast vid 555 nanometer. Ett grönt ljus ser starkare ut än ett rött eller ett blått som har samma effekt. Solljuset är också starkt i just den här delen av spektrumet.',
+    anv: ['Därför uppfattas en grön laserpekare som mycket starkare än en röd med samma effekt.', 'Växter ser gröna ut av motsatt skäl: klorofyllet tar upp det röda och det blå ljuset och reflekterar mer av det gröna.'],
+    mer: ['En trolig förklaring till att vi ser just de här våglängderna är att solljuset är starkt där och att både atmosfären och vattnet i ögat släpper igenom dem.'] },
   { id: 'violett', namn: 'Violett ljus', kort: 'Violett', omrade: 'Synligt ljus', kicker: 'Synligt ljus',
     giv: 'lam', v: 400e-9, farg: '#9b5cff', synlig: true, jamfor: 'Fyra virus på rad', mark: 'Ja', markOk: true,
-    ingress: 'Vid 400 nanometer tar det synliga ljuset slut. Violett har den kortaste våglängden och den högsta energin per foton av alla färger, ungefär 3,1 eV.',
-    anv: ['Ljus med kort våglängd sprids mycket mer i luften än ljus med lång. Violett ljus sprids ungefär nio gånger så mycket som rött, och därför är himlen blå.', 'Att himlen inte ser violett ut beror på att solljuset innehåller mindre violett och att ögat är mindre känsligt för det.'],
+    ingress: 'Vid ungefär 400 nanometer tar det synliga ljuset slut. Violett har den kortaste våglängden och den högsta energin per foton av alla färger, ungefär 3,1 eV.',
+    anv: ['Ljus med kort våglängd sprids mycket mer i luften än ljus med lång. Violett ljus (400 nm) sprids ungefär sju gånger så mycket som rött ljus på 650 nm, och blått sprids också mycket. Därför är himlen blå.', 'Att himlen inte ser violett ut beror på att solljuset innehåller mindre violett och att ögat är mindre känsligt för det.'],
     mer: ['Spridningen ökar med $\\dfrac{1}{\\lambda^{4}}$. Halveras våglängden sprids ljuset 16 gånger så mycket.', 'Vid solnedgången går solljuset en lång väg genom atmosfären. Det blå sprids bort på vägen, och kvar blir det röda och orangea.'] },
   { id: 'uva', namn: 'Svartljuset', kort: 'Svartljus', omrade: 'Ultraviolett', kicker: 'Ultraviolett, UV-A',
-    giv: 'lam', v: 365e-9, farg: '#c07bff', jamfor: 'Fyra virus på rad', mark: 'Ja', markOk: true,
+    giv: 'lam', v: 365e-9, farg: '#c07bff', jamfor: 'Knappt fyra virus på rad', mark: 'Ja', markOk: true,
     ingress: 'Ett svartljus sänder ut ultraviolett ljus på 365 nanometer. Du ser det inte, men vissa ämnen lyser när det träffar dem: tvättmedel i vita kläder, säkerhetstrådar i sedlar och tonic.',
     anv: ['Det kallas fluorescens. En molekyl tar upp en ultraviolett foton och sänder sedan ut en foton med lägre energi, som du kan se. Mellanskillnaden blir värme.', 'UV-A från solen når marken och tränger djupt in i huden. Det ger pigment och bidrar till att huden åldras.'],
-    mer: ['Fluorescensen visar att ljus kommer i paket. En molekyl kan aldrig ge ifrån sig en foton med mer energi än den foton den tog upp. Därför blir det utsända ljuset alltid förskjutet mot längre våglängd: ultraviolett blir blått, blått blir grönt.'] },
+    mer: ['Fluorescensen visar att ljus kommer i paket. När en molekyl tar upp en enda foton har den utsända fotonen nästan alltid lägre energi, eftersom en del av energin blir värme. Därför förskjuts ljuset mot längre våglängd: ultraviolett blir blått, blått blir grönt.'] },
   { id: 'uvc', namn: 'Den bakteriedödande lampan', kort: 'UV-C', omrade: 'Ultraviolett', kicker: 'Ultraviolett, UV-C',
     giv: 'lam', v: 254e-9, farg: '#dcb0ff', jamfor: 'Två och ett halvt virus', mark: 'Nej', markOk: false, lang: true,
-    ingress: 'En kvicksilverlampa i ett vattenreningsverk lyser starkt på 254 nanometer. Varje foton har nästan 5 eV, tillräckligt för att bryta bindningar i DNA. Bakterier och virus som träffas kan inte längre föröka sig.',
+    ingress: 'En kvicksilverlampa i ett vattenreningsverk lyser starkt på 254 nanometer. Varje foton har nästan 5 eV, tillräckligt för att skada DNA genom att två av dess byggstenar binds ihop på fel sätt. Bakterier och virus som får en tillräcklig dos kan inte längre föröka sig.',
     anv: ['UV-C används för att desinficera dricksvatten, luft och ytor på sjukhus. Strålningen skadar också människors hud och ögon, så lamporna byggs in där ingen tittar in i dem.'],
-    mer: ['Solen sänder ut UV-C, men ingenting når marken. Ozonlagret, 15 till 35 kilometer upp, tar upp allt ultraviolett med kortare våglängd än cirka 290 nanometer.', 'Här syns varför fotonbilden är viktig. En stark lampa med rött ljus skadar inte DNA hur länge du än lyser, eftersom varje röd foton har för lite energi. En enda UV-C-foton räcker.'] },
+    mer: ['Solen sänder ut UV-C, men ingenting når marken. Ozonlagret, 15 till 35 kilometer upp, och luftens syre tar tillsammans upp nästan allt ultraviolett med kortare våglängd än cirka 290 nanometer.', 'Här syns varför fotonbilden är viktig. En stark lampa med rött ljus skadar inte DNA hur länge du än lyser, eftersom varje röd foton har för lite energi. En enda UV-C-foton kan räcka för att skada en DNA-molekyl.'] },
   { id: 'rontgen', namn: 'Röntgenbilden', kort: 'Röntgen', omrade: 'Röntgenstrålning', kicker: 'Röntgenstrålning',
     giv: 'E', v: 60.0e3, farg: '#a9e8ff', jamfor: 'En femtedel av en atom', mark: 'Nej', markOk: false,
-    ingress: 'När tandläkaren tar en röntgenbild har fotonerna omkring 60 000 eV. Våglängden är 21 pikometer, en femtedel av en atom. Strålningen går lätt genom mjuk vävnad men stoppas mer av tänder och ben.',
+    ingress: 'När tandläkaren tar en röntgenbild har de mest energirika fotonerna omkring 60 000 eV. Deras våglängd är 21 pikometer, en femtedel av en atom. Strålningen går lätt genom mjuk vävnad men stoppas mer av tänder och ben.',
     anv: ['Wilhelm Röntgen upptäckte strålningen 1895 och fick det allra första Nobelpriset i fysik 1901.', 'Ben innehåller kalcium, ett grundämne med många elektroner, som tar upp mycket mer strålning än vatten och kol. Därför blir benen ljusa på bilden.'],
-    mer: ['Fotonerna är joniserande: var och en har tusentals gånger mer energi än vad som krävs för att slå loss en elektron ur en atom. Därför hålls doserna låga och resten av kroppen skyddas.', 'Röntgenstrålning från rymden stoppas högt upp i atmosfären, så röntgenteleskop måste sitta på satelliter.'] },
+    mer: ['Fotonerna är joniserande: var och en har tusentals gånger mer energi än vad som krävs för att slå loss en elektron ur en atom. Därför hålls doserna så låga som möjligt.', 'Röntgenstrålning från rymden stoppas högt upp i atmosfären, så röntgenteleskop brukar sitta på satelliter.'] },
   { id: 'pet', namn: 'Antimateria på sjukhuset', kort: 'PET', omrade: 'Gammastrålning', kicker: 'Gammastrålning',
     giv: 'E', v: 511e3, farg: '#ff8fd0', jamfor: 'En fyrtiondel av en atom', mark: 'Nej', markOk: false, lang: true,
-    ingress: 'Vid en PET-undersökning får patienten ett ämne som sänder ut positroner, elektronens antipartikel. När en positron möter en elektron försvinner båda, och två gammafotoner med exakt 511 keV far iväg åt var sitt håll.',
-    anv: ['Kameran runt patienten registrerar fotonparen. Eftersom fotonerna far iväg åt motsatta håll ligger källan på linjen mellan de två träffpunkterna. Ur miljontals sådana linjer räknar datorn fram var i kroppen ämnet har samlats, till exempel i en tumör.'],
-    mer: ['Energin kommer från massan. Elektronens massa motsvarar enligt $E = mc^2$ energin 511 keV, och när elektronen och positronen förintas blir hela massan strålning, en foton per partikel.', 'Här är vi inne i atomen: våglängden är mindre än avståndet mellan atomkärnan och elektronerna.'] },
-  { id: 'rekord', namn: 'Rekordfotonen', kort: 'Rekordfoton', omrade: 'Gammastrålning', kicker: 'Gammastrålning från rymden',
+    ingress: 'Vid en PET-undersökning får patienten ett ämne som sänder ut positroner, elektronens antipartikel. När en positron möter en elektron försvinner båda, och två gammafotoner med energin 511 keV far iväg åt nästan exakt motsatta håll.',
+    anv: ['Kameran runt patienten registrerar fotonparen. Eftersom fotonerna far iväg åt motsatta håll ligger källan nära linjen mellan de två träffpunkterna. Ur miljontals sådana linjer räknar datorn fram var i kroppen ämnet har samlats, till exempel i en tumör.'],
+    mer: ['Energin kommer från massan. Elektronens massa motsvarar enligt $E = mc^2$ energin 511 keV, och när elektronen och positronen förintas blir hela massan strålning, en foton per partikel.', 'Här är vi inne i atomen: våglängden är ungefär en tjugondel av avståndet mellan kärnan och elektronen i en väteatom.'] },
+  { id: 'rekord', namn: 'Fotonen från Svanen', kort: 'Fotonen', omrade: 'Gammastrålning', kicker: 'Gammastrålning från rymden',
     giv: 'E', v: 1.4e15, sig: 2, farg: '#ffe08a', jamfor: 'En tvåmiljondel av en proton', mark: 'Nej', markOk: false,
-    ingress: 'År 2021 rapporterade observatoriet LHAASO i Kina fotoner med energin 1,4 PeV, en och en halv biljard elektronvolt. Våglängden kan inte jämföras med någonting vi känner till: en proton är två miljoner gånger större.',
+    ingress: 'År 2021 rapporterade observatoriet LHAASO i Kina en foton med energin 1,4 PeV, alltså 1,4 biljarder elektronvolt. Det var då den högsta fotonenergi som hade uppmätts, och 2024 kom en ännu högre, 2,5 PeV. Våglängden är ofattbart kort: en proton är två miljoner gånger större.',
     anv: ['Fotonen kom från stjärnbilden Svanen, där partiklar accelereras i närheten av unga, mycket massiva stjärnor.', 'Ingen sådan foton når marken. Den krockar med en atomkärna högt upp i atmosfären och startar en lavin av partiklar, och det är lavinen som detektorerna på marken fångar upp.'],
-    mer: ['En enda foton bär här ungefär lika mycket energi som en miljon miljarder fotoner av synligt ljus, cirka $2 \\cdot 10^{-4}$ J.', 'Det räcker inte för att märkas av en människa, men det är oerhört mycket för en enda partikel, långt mer än de partiklar som acceleratorn LHC vid CERN når.'] },
+    mer: ['En enda foton bär här ungefär lika mycket energi som 600 000 miljarder fotoner av synligt ljus, cirka $2 \\cdot 10^{-4}$ J.', 'Det räcker inte för att märkas av en människa, men det är oerhört mycket för en enda partikel, långt mer än de partiklar som acceleratorn LHC vid CERN når.'] },
   { id: 'slut' },
 ];
 const NS = STOPP.length;
@@ -317,7 +317,7 @@ function precis(x, k) {
   if (x === 0) return '0';
   const e = Math.floor(Math.log10(Math.abs(x)));
   const steg = 10 ** (e - k + 1);
-  let r = Math.round(x / steg) * steg;
+  let r = Math.round(x / steg * (1 + 1e-9)) * steg;   // 749,4999… räknas som 749,5
   const e2 = Math.floor(Math.log10(Math.abs(r)));
   const dec = Math.max(0, k - 1 - e2);
   return r.toFixed(dec).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, NB).replace(/(,\d*?)\s/g, '$1');
@@ -353,11 +353,12 @@ function tex(x, k, lopande) {
     const e = Math.floor(Math.log10(ab));
     const m = Math.floor(ab / 10 ** e * 10 ** k + 1e-9) / 10 ** k;
     const ms = m.toFixed(k).replace('.', '{,}');
+    const kapat = (v) => Math.abs(v - ab) > ab * 1e-9 ? '\\ldots' : '';
     if (ab >= 1e-2 && ab < 1e4) {
       const v = Math.floor(ab * 10 ** (k - e) + 1e-9) / 10 ** (k - e);
-      return v.toFixed(Math.max(0, k - e)).replace('.', '{,}') + '\\ldots';
+      return v.toFixed(Math.max(0, k - e)).replace('.', '{,}') + kapat(v);
     }
-    return ms + '\\ldots \\cdot 10^{' + e + '}';
+    return ms + kapat(m * 10 ** e) + ' \\cdot 10^{' + e + '}';
   }
   if (ab >= 1e-2 && ab < 1e4) return precis(x, k).replace(',', '{,}').replace(/\u00a0/g, '\\,');
   const mm = mantissa(x, k);
@@ -408,7 +409,7 @@ function spektralfarg(nm) {
   f = klamp(f, 0.35, 1);
   return [r, g, b].map((v) => 255 * Math.pow(klamp(v * f, 0, 1), 0.8));
 }
-const SYNLIG_MIN = 380e-9, SYNLIG_MAX = 740e-9;
+const SYNLIG_MIN = 400e-9, SYNLIG_MAX = 700e-9;
 
 /* Vågens antal perioder över skärmen vid varje stopp */
 const PERIODER = STOPP.map((s, i) => (i === 0 ? 9 : i === NS - 1 ? 5 : MOBIL ? 2.1 : 3.2));
@@ -422,7 +423,9 @@ function lage(s) {
   const logLam = lerp(LOGLAM[i], LOGLAM[i + 1], u);
   const squeeze = Math.min(0.75, dek * 0.3) * Math.sin(Math.PI * u);
   const logPer = Math.log10(lerp(PERIODER[i], PERIODER[i + 1], u)) + squeeze;
-  const lam = 10 ** logLam;
+  // vid ett exempel gäller dess exakta våglängd, annars kan sista siffran avrundas fel
+  const vid = [i, i + 1].find((q) => Math.abs(LOGLAM[q] - logLam) < 5e-4);
+  const lam = vid === undefined ? 10 ** logLam : STOPP[vid].lam;
   let farg;
   if (lam >= SYNLIG_MIN * 0.97 && lam <= SYNLIG_MAX * 1.03 && (STOPP[i].synlig || STOPP[i + 1].synlig)) farg = spektralfarg(lam * 1e9);
   else { const a = hex(STOPP[i].farg), b = hex(STOPP[i + 1].farg); farg = a.map((v, k) => lerp(v, b[k], u)); }
@@ -562,11 +565,11 @@ function ritaDNA(s, a) {
   const L = s * 5, r = s / 2;
   for (const fas of [0, Math.PI]) {
     cx.beginPath();
-    for (let t = 0; t <= 1.001; t += 0.01) { const x = -L / 2 + t * L; const y = r * Math.sin(t * 2 * Math.PI * 1.5 + fas); t ? cx.lineTo(x, y) : cx.moveTo(x, y); }
+    for (let t = 0; t <= 1.001; t += 0.01) { const x = -L / 2 + t * L; const y = r * Math.sin(t * 2 * Math.PI * 3 + fas); t ? cx.lineTo(x, y) : cx.moveTo(x, y); }
     penna(a, 1.4); cx.stroke();
   }
   penna(a * 0.45, 1);
-  for (let t = 0.02; t < 1; t += 0.055) { const x = -L / 2 + t * L, y = r * Math.sin(t * 2 * Math.PI * 1.5); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x, -y); cx.stroke(); }
+  for (let t = 0.02; t < 1; t += 0.0275) { const x = -L / 2 + t * L, y = r * Math.sin(t * 2 * Math.PI * 3); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x, -y); cx.stroke(); }
 }
 function ritaAtom(s, a) {
   const r = s / 2;
@@ -662,7 +665,7 @@ function fyllKort(i) {
     kort.innerHTML = `
       <div class="k-rad"><span class="chip"><i></i>Hela spektrumet</span></div>
       <h2 class="k-namn">Samma våg hela vägen</h2>
-      <p class="k-text">${medMatte(`Från Grimeton till rekordfotonen krympte våglängden mer än $10^{${dek}}$ gånger, och energin per foton växte lika mycket. Ändå var det samma sak hela vägen: ett elektriskt och ett magnetiskt fält som svänger och rör sig med ljusets hastighet. Två samband räcker för att beskriva hela spektrumet: $c = f \\cdot \\lambda$ och $E = h \\cdot f$.`)}</p>
+      <p class="k-text">${medMatte(`Från Grimeton till fotonen från Svanen krympte våglängden mer än $10^{${dek}}$ gånger, och energin per foton växte lika mycket. Ändå var det samma sak hela vägen: ett elektriskt och ett magnetiskt fält som svänger och rör sig med ljusets hastighet. Två samband räcker för att beskriva hela spektrumet: $c = f \\cdot \\lambda$ och $E = h \\cdot f$.`)}</p>
       <dl class="k-data">
         <div><dt>Våglängden</dt><dd>${medMatte(`krympte $10^{${dek}}$ gånger`)}</dd></div>
         <div><dt>Energin per foton</dt><dd>växte lika mycket</dd></div>
@@ -720,12 +723,12 @@ $('dStang').addEventListener('click', stangDossier);
 function vagText() {
   return [
     'En elektromagnetisk våg består av ett elektriskt fält, $\\mathbb{E}$, och ett magnetiskt fält, $B$, som svänger vinkelrätt mot varandra och mot riktningen vågen rör sig i. Ett fält som ändras skapar det andra, och därför kan vågen fortsätta av sig själv genom tomma rymden, utan något medium.',
-    'I bilden ritas det elektriska fältet som den kraftiga kurvan och det magnetiska som den tunnare kurvan som ligger ned mot dig. Knappen Båda fälten uppe till höger tänder och släcker det magnetiska.',
+    'I bilden ritas det elektriska fältet som den kraftiga kurvan och det magnetiska som den tunnare kurvan som ligger ned mot dig. Knappen Magnetiskt fält uppe till höger tänder och släcker det magnetiska.',
     'Alla elektromagnetiska vågor rör sig med samma hastighet i vakuum, $c \\approx 2{,}998 \\cdot 10^{8}\\ \\mathrm{m/s}$. Därför bestämmer våglängden frekvensen:',
     '$$c = f \\cdot \\lambda$$',
     'Strålningen kommer dessutom i paket, fotoner. Varje foton har energin',
     '$$E = h \\cdot f$$',
-    'där $h \\approx 6{,}626 \\cdot 10^{-34}$ Js är Plancks konstant. Kort våglängd betyder alltså hög frekvens och mycket energi i varje foton. Under resan ser du det på fotonerna som färdas längs vågen: de blir större och ljusare ju längre du kommer.',
+    'där $h \\approx 6{,}626 \\cdot 10^{-34}$ Js är Plancks konstant. Kort våglängd betyder alltså hög frekvens och mycket energi i varje foton. Under resan ser du det på fotonerna som färdas längs vågen: de blir större och ljusare ju längre du kommer. Det är bara ett sätt att visa energin, för en foton har ingen sådan storlek.',
   ].map((p) => p.startsWith('$$') ? medMatte(p) : `<p>${medMatte(p)}</p>`).join('');
 }
 
@@ -988,7 +991,8 @@ function ritaScen(L, dt, tid) {
   const logE = Math.log10(H * C / L.lam / EV);
   const r = 2.4 + klamp(logE + 11, 0, 27) * 0.55;
   for (const p of fotoner) {
-    p.x += dt * 0.11; if (p.x > 1.05) p.x -= 1.1;
+    p.x += dt * 0.55 / L.perioder;   // samma fart som vågen
+    if (p.x > 1.05) p.x -= 1.1;
     const x = p.x * w, y = yAx;
     cx.globalAlpha = friV ? 1 - 0.85 * kortSyn * (1 - smooth(friV - 260, friV + 30, x)) : 1;
     if (stegeSyns) cx.globalAlpha *= 1 - smooth(friH - 90, friH - 5, x);
@@ -1013,14 +1017,14 @@ function ritaScen(L, dt, tid) {
   let xf = fv + 8;
   const fg = cx.createLinearGradient(0, yf1 - 26, 0, yf1 + 38);
   fg.addColorStop(0, 'rgba(7,8,13,0)'); fg.addColorStop(0.2, 'rgba(7,8,13,0.72)'); fg.addColorStop(0.8, 'rgba(7,8,13,0.72)'); fg.addColorStop(1, 'rgba(7,8,13,0)');
-  cx.fillStyle = fg; cx.beginPath(); cx.roundRect(fv - 4, yf1 - 26, MOBIL ? w - 2 * fv + 8 : friH - fv > 590 ? 570 : Math.min(345, friH - fv), 64, 14); cx.fill();
+  cx.fillStyle = fg; cx.beginPath(); cx.roundRect(fv - 4, yf1 - 26, MOBIL ? w - 2 * fv + 8 : friH - fv > 610 ? 592 : Math.min(345, friH - fv), 64, 14); cx.fill();
   for (const [namn, sym, font, farg, lw] of forkl) {
     cx.strokeStyle = rgba(farg, 0.95); cx.lineWidth = lw; cx.beginPath(); cx.moveTo(xf, yf1 - 5); cx.lineTo(xf + 20, yf1 - 5); cx.stroke();
     cx.font = font; cx.fillStyle = rgba(farg, 1); cx.fillText(sym, xf + 27, yf1); xf += 27 + cx.measureText(sym).width + 7;
     cx.font = tf; cx.fillStyle = 'rgba(214,222,242,0.92)'; cx.fillText(namn, xf, yf1); xf += cx.measureText(namn).width + 26;
   }
   cx.font = tf; cx.fillStyle = 'rgba(200,210,235,0.8)';
-  const riktn = '→  Vågen rör sig med farten ';
+  const riktn = '→  Vågen rör sig med hastigheten ';
   const rb = cx.measureText(riktn).width + 10, sammaRad = xf + rb < (friH || w) - 10;
   const xr = sammaRad ? xf : fv + 8, yr = sammaRad ? yf1 : yf1 + 24;
   cx.fillText(riktn, xr, yr); cx.font = 'italic 500 16px "Times New Roman", serif'; cx.fillText('c', xr + rb - 10, yr);
@@ -1031,7 +1035,8 @@ function ritaScen(L, dt, tid) {
   x1 = x1 - Math.floor((x1 - mitt) / lamPx) * lamPx;
   if (x1 + lamPx > (friH || w) - 12 && x1 - lamPx >= friV - 10) x1 -= lamPx;
   if (x1 < 4) x1 += lamPx;
-  const x2 = x1 + lamPx, ym = yAx - A - (MOBIL ? 34 : 40);
+  const x2 = x1 + lamPx, kortBotten = MOBIL && kortSyn > 0.3 ? $('kort').getBoundingClientRect().bottom : 0;
+  const ym = Math.max(yAx - A - (MOBIL ? 34 : 40), kortBotten + 10), lamUnder = ym - 28 < kortBotten;   // längre kort: värdet under linjen
   if (lamPx > 26) {
     cx.strokeStyle = 'rgba(230,236,255,0.32)'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
     cx.beginPath(); cx.moveTo(x1, yAx - A - 4); cx.lineTo(x1, ym - 6); cx.moveTo(x2, yAx - A - 4); cx.lineTo(x2, ym - 6); cx.stroke(); cx.setLineDash([]);
@@ -1042,8 +1047,8 @@ function ritaScen(L, dt, tid) {
     cx.beginPath(); cx.moveTo(x2, ym); cx.lineTo(x2 - 7, ym - 3.5); cx.lineTo(x2 - 7, ym + 3.5); cx.closePath(); cx.fill();
     const lam = lamDel(L.lam);
     const bm = (MOBIL ? 62 : 72) + (lam.exp === null ? 0 : 22);
-    cx.fillStyle = 'rgba(8,9,15,0.72)'; cx.beginPath(); cx.roundRect((x1 + x2) / 2 - bm, ym - 27, 2 * bm, 23, 7); cx.fill();
-    ritaStorhet(cx, (x1 + x2) / 2, ym - 9, 'λ', lam, MOBIL ? 15 : 17);
+    cx.fillStyle = 'rgba(8,9,15,0.72)'; cx.beginPath(); cx.roundRect((x1 + x2) / 2 - bm, ym + (lamUnder ? 5 : -27), 2 * bm, 23, 7); cx.fill();
+    ritaStorhet(cx, (x1 + x2) / 2, ym + (lamUnder ? 23 : -9), 'λ', lam, MOBIL ? 15 : 17);
   }
   // föremålens namn: aldrig på vågen, på kortet, på stegen eller på varandra
   cx.font = '500 13.5px "Space Grotesk", sans-serif'; cx.textAlign = 'center';
@@ -1079,14 +1084,14 @@ function ritaStorhet(c, x, y, sym, p, fs) {
    ===================================================================== */
 const BAND_MAX = 5, BAND_MIN = -22;
 const OMRADEN = [
-  ['Radio', 5, 0, '#5fd4c0'], ['Mikrovågor', 0, -3, '#6fb7ff'], ['Infrarött', -3, Math.log10(740e-9), '#ff7a4d'],
-  ['Synligt', Math.log10(740e-9), Math.log10(380e-9), null], ['Ultraviolett', Math.log10(380e-9), -8, '#c07bff'],
+  ['Radio', 5, 0, '#5fd4c0'], ['Mikrovågor', 0, -3, '#6fb7ff'], ['Infrarött', -3, Math.log10(700e-9), '#ff7a4d'],
+  ['Synligt', Math.log10(700e-9), Math.log10(400e-9), null], ['Ultraviolett', Math.log10(400e-9), -8, '#c07bff'],
   ['Röntgen', -8, -11, '#a9e8ff'], ['Gamma', -11, -22, '#ff8fd0'],
 ];
 /* Hur mycket av strålningen från rymden som når marken (förenklad kurva) */
 function atmosfar(l) {
   const nm = l * 1e9;
-  if (l > 30) return 0.15 + 0.8 * smooth(200, 30, l);
+  if (l > 15) return 0.95 * smooth(40, 15, l);   // jonosfären reflekterar långa radiovågor
   if (l > 0.01) return 0.95;
   if (l > 1e-3) return 0.1 + 0.75 * smooth(1e-3, 0.01, l);
   if (l > 15e-6) return 0.06;
@@ -1094,6 +1099,7 @@ function atmosfar(l) {
   if (l > 5e-6) return 0.12;
   if (l > 3e-6) return 0.55;
   if (l > 1e-6) return 0.6 + 0.2 * Math.sin(Math.log(l) * 9);
+  if (nm > 920 && nm < 970) return 0.5;   // vattenånga
   if (nm > 320) return 0.88;
   if (nm > 290) return 0.88 * (nm - 290) / 30;
   return 0;
@@ -1131,7 +1137,7 @@ function ritaBand(L, tid) {
     if (farg) { bx.fillStyle = rgba(hex(farg), 0.2); bx.fillRect(xa, y0, xb - xa, hb); bx.fillStyle = rgba(hex(farg), 0.7); bx.fillRect(xa, y0, xb - xa, 1); }
     else {
       const g = bx.createLinearGradient(xa, 0, xb, 0);
-      for (let q = 0; q <= 1; q += 0.1) g.addColorStop(q, rgba(spektralfarg(740 - 360 * q), 1));
+      for (let q = 0; q <= 1; q += 0.1) g.addColorStop(q, rgba(spektralfarg(700 - 300 * q), 1));
       bx.fillStyle = g; bx.fillRect(xa, y0, xb - xa, hb);
     }
   }
@@ -1233,9 +1239,9 @@ band.addEventListener('pointercancel', slapp);
 const E_MIN = -11, E_MAX = 16;
 const TRAPPSTEG = [
   { e: 0.0259, t: 'Värmerörelse', u: 'molekyler i rumstemperatur' },
-  { e: 1.65, e2: 3.26, t: 'Synligt ljus', u: 'elektroner byter nivå', regnbage: true },
-  { e: 4, t: 'Kemiska bindningar', u: 'bryts, till exempel i DNA' },
-  { e: 13.6, t: 'Jonisation', u: 'en elektron slås loss', varn: true },
+  { e: 1.77, e2: 3.10, t: 'Synligt ljus', u: 'elektroner byter nivå', regnbage: true },
+  { e: 4, t: 'Kemiska bindningar', u: 'ändras, till exempel i DNA' },
+  { e: 13.6, t: 'Jonisation', u: 'en elektron slås loss ur väte', varn: true },
   { e: 1.022e6, t: 'Ny materia', u: 'elektron och positron skapas' },
 ];
 function ritaStege(L) {
@@ -1272,7 +1278,7 @@ function ritaStege(L) {
     if (s.regnbage) {
       const ya = y(Math.log10(s.e)), yb = y(Math.log10(s.e2));
       const g = sx.createLinearGradient(0, ya, 0, yb);
-      for (let t = 0; t <= 1; t += 0.2) g.addColorStop(t, rgba(spektralfarg(740 - 360 * t), 1));
+      for (let t = 0; t <= 1; t += 0.2) g.addColorStop(t, rgba(spektralfarg(700 - 300 * t), 1));
       sx.fillStyle = g; sx.fillRect(ax - 4, yb, 9, ya - yb);
     } else { sx.fillStyle = s.varn ? 'rgba(255,150,120,0.9)' : 'rgba(205,220,255,0.6)'; sx.fillRect(ax - 7, p.y, 15, 1.2); }
     sx.strokeStyle = 'rgba(205,220,255,0.25)'; sx.lineWidth = 1;
@@ -1319,10 +1325,10 @@ function slinga(nu) {
   $('aLam').innerHTML = '<em>λ</em> = ' + html(lamP);
   $('aF').innerHTML = '<em>f</em> = ' + html(fP);
   $('aE').innerHTML = '<em>E</em> = ' + html(eP);
-  const syns = L.lam >= SYNLIG_MIN && L.lam <= SYNLIG_MAX;
+  const syns = L.lam >= SYNLIG_MIN * 0.999 && L.lam <= SYNLIG_MAX * 1.001;
   const jon = H * C / L.lam / EV >= JONISERING;
   const fl = $('aFlagga');
-  fl.textContent = (syns ? 'Synligt, äkta färg' : 'Osynligt, påhittad färg') + (jon ? ' · Joniserande' : '');
+  fl.textContent = (syns ? 'Synligt, ungefärlig färg' : 'Osynligt, påhittad färg') + (jon ? ' · Joniserande' : '');
   fl.classList.toggle('varn', jon);
   $('aF').style.display = MOBIL && lamDel(L.lam).exp !== null ? 'none' : '';
   const av = $('avlas'), bw = band.clientWidth, xm = bandX(L.logLam, bw), ab = av.offsetWidth;

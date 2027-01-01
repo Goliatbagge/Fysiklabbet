@@ -14346,6 +14346,36 @@
         render();
     }
 
+    // "Visa från olika håll" i 3D-vyerna (hogerhand3d, tumregel3d,
+    // stromslinga3d): blicken vandrar fram och tillbaka i sidled och höjdled,
+    // från nästan rakt ovanifrån till snett underifrån. Den går ALDRIG varv på
+    // varv: då ser det ut som om magnetfältet roterar (påpekat 2027-01-01).
+    // Sinustermerna har olika takt, så att rörelsen blir oregelbunden.
+    // vy = { yaw, pitch } som ändras på plats; mittYaw() = mitten i sidled.
+    var VY_TEXT = 'Visa från olika håll';
+    function skapaVandring(vy, mittYaw) {
+        var t = 0, fart = 0, dy = 0, dp = 0;
+        function yaw() { return mittYaw() + 0.34 * Math.sin(0.61 * t) + 0.15 * Math.sin(1.03 * t + 0.8); }
+        function pitch() { return 0.36 + 0.78 * Math.sin(0.47 * t) + 0.20 * Math.sin(0.89 * t + 2.1); }
+        return {
+            // Börja i den vy som visas: avståndet till banan tonas ut i steg().
+            borja: function () {
+                var d = vy.yaw - yaw();
+                dy = Math.atan2(Math.sin(d), Math.cos(d));
+                dp = vy.pitch - pitch();
+                fart = 0;
+            },
+            steg: function (dt) {
+                fart = Math.min(1, fart + dt / 1.2);
+                t += dt * fart;
+                var k = Math.exp(-dt * fart / 1.2);
+                dy *= k; dp *= k;
+                vy.yaw = yaw() + dy;
+                vy.pitch = Math.max(-1.45, Math.min(1.45, pitch() + dp));
+            }
+        };
+    }
+
     // ══════════════════════════════════════════════════════════════════════
     //  typ: hogerhand3d (fy2-3.4) — högerhandsregeln som vridbar 3D-hand
     // ══════════════════════════════════════════════════════════════════════
@@ -14450,7 +14480,7 @@
         var fingerBtn = mkBtn('Tre fingrar');
         var plattBtn = mkBtn('Platt hand');
         var figurBtn = mkBtn('Visa som i figuren');
-        var snurrBtn = mkBtn('Snurra');
+        var snurrBtn = mkBtn(VY_TEXT);
         var axelChk = mkCheck('Visa riktningskorset', false);
         card.appendChild(controls);
 
@@ -14805,6 +14835,7 @@
             }
             var vy = { yaw: FIGUR.yaw, pitch: FIGUR.pitch }, mal = null, snurr = false;
             function tillampa() { rot.rotation.set(vy.pitch, vy.yaw, 0, 'XYZ'); }
+            var vandring = skapaVandring(vy, function () { return grundlage().yaw; });
             var drag = null;
             canvas.addEventListener('pointerdown', function (e) {
                 if (e.button && e.button !== 0) return;
@@ -14825,18 +14856,21 @@
             function slapp(e) {
                 if (!drag || e.pointerId !== drag.id) return;
                 drag = null;
+                if (snurr) vandring.borja();
                 canvas.style.cursor = 'grab';
             }
             canvas.addEventListener('pointerup', slapp);
             canvas.addEventListener('pointercancel', slapp);
 
             figurBtn.addEventListener('click', function () {
-                snurr = false; snurrBtn.textContent = 'Snurra';
+                snurr = false; snurrBtn.textContent = VY_TEXT;
                 vridTill(grundlage());
             });
             snurrBtn.addEventListener('click', function () {
                 snurr = !snurr; mal = null;
-                snurrBtn.textContent = snurr ? 'Stanna' : 'Snurra';
+                if (snurr) snurrBtn.style.minWidth = snurrBtn.offsetWidth + 'px';   // raden ska inte hoppa
+                snurrBtn.textContent = snurr ? 'Stanna' : VY_TEXT;
+                if (snurr) vandring.borja();
                 kick();
             });
             axelChk.addEventListener('change', function () { axlar.visible = axelChk.checked; kick(); });
@@ -14868,7 +14902,7 @@
                 var dt = senast ? Math.min(0.05, (tid - senast) / 1000) : 0;
                 senast = tid;
                 var fler = false;
-                if (snurr && !drag) { vy.yaw += dt * 0.7; fler = true; }
+                if (snurr && !drag) { vandring.steg(dt); fler = true; }
                 if (mal) {
                     var k = 1 - Math.pow(0.002, dt);
                     vy.yaw += (mal.yaw - vy.yaw) * k;
@@ -14925,7 +14959,7 @@
                 gFinger.visible = l === 'finger';
                 gPlatt.visible = l === 'platt';
                 // vrid till variantens grundläge, om eleven inte själv snurrar
-                if (!snurr) vridTill(grundlage());
+                if (snurr) vandring.borja(); else vridTill(grundlage());
                 kick();
             };
             gFinger.visible = true; gPlatt.visible = false;
@@ -15018,7 +15052,6 @@
             controls.appendChild(l);
             return c;
         }
-        var VY_TEXT = 'Visa från olika håll';
         var vandBtn = mkBtn('Vänd strömmen');
         var figurBtn = mkBtn('Vrid tillbaka');
         var snurrBtn = mkBtn(VY_TEXT);
@@ -15314,29 +15347,7 @@
             var FIGUR = { yaw: -0.45, pitch: 0.38 };
             var vy = { yaw: FIGUR.yaw, pitch: FIGUR.pitch }, mal = null, snurr = false;
             function tillampa() { rot.rotation.set(vy.pitch, vy.yaw, 0, 'XYZ'); }
-            // "Visa från olika håll": blicken vandrar fram och tillbaka i sidled
-            // och höjdled, från nästan rakt ovanifrån till snett underifrån.
-            // Den går ALDRIG varv på varv kring ledaren: då ser det ut som om
-            // magnetfältet roterar (påpekat 2027-01-01). Sinustermerna har
-            // olika takt, så att rörelsen blir oregelbunden.
-            var vandr = { t: 0, fart: 0, dy: 0, dp: 0 };
-            function vandraYaw(t) { return -0.26 + 0.34 * Math.sin(0.61 * t) + 0.15 * Math.sin(1.03 * t + 0.8); }
-            function vandraPitch(t) { return 0.36 + 0.78 * Math.sin(0.47 * t) + 0.20 * Math.sin(0.89 * t + 2.1); }
-            // Börja i den vy som visas: avståndet till banan tonas ut i steg().
-            function borjaVandra() {
-                var d = vy.yaw - vandraYaw(vandr.t);
-                vandr.dy = Math.atan2(Math.sin(d), Math.cos(d));
-                vandr.dp = vy.pitch - vandraPitch(vandr.t);
-                vandr.fart = 0;
-            }
-            function vandra(dt) {
-                vandr.fart = Math.min(1, vandr.fart + dt / 1.2);
-                vandr.t += dt * vandr.fart;
-                var k = Math.exp(-dt * vandr.fart / 1.2);
-                vandr.dy *= k; vandr.dp *= k;
-                vy.yaw = vandraYaw(vandr.t) + vandr.dy;
-                vy.pitch = Math.max(-1.45, Math.min(1.45, vandraPitch(vandr.t) + vandr.dp));
-            }
+            var vandring = skapaVandring(vy, function () { return -0.26; });
             var drag = null;
             canvas.addEventListener('pointerdown', function (e) {
                 if (e.button && e.button !== 0) return;
@@ -15357,7 +15368,7 @@
             function slapp(e) {
                 if (!drag || e.pointerId !== drag.id) return;
                 drag = null;
-                if (snurr) borjaVandra();
+                if (snurr) vandring.borja();
                 canvas.style.cursor = 'grab';
             }
             canvas.addEventListener('pointerup', slapp);
@@ -15374,7 +15385,7 @@
                 snurr = !snurr; mal = null;
                 if (snurr) snurrBtn.style.minWidth = snurrBtn.offsetWidth + 'px';   // raden ska inte hoppa
                 snurrBtn.textContent = snurr ? 'Stanna' : VY_TEXT;
-                if (snurr) borjaVandra();
+                if (snurr) vandring.borja();
                 kick();
             });
             faltChk.addEventListener('change', function () { faltGrupp.visible = faltChk.checked; kick(); });
@@ -15402,7 +15413,7 @@
                 var dt = senast ? Math.min(0.05, (tid - senast) / 1000) : 0;
                 senast = tid;
                 var fler = false;
-                if (snurr && !drag) { vandra(dt); fler = true; }
+                if (snurr && !drag) { vandring.steg(dt); fler = true; }
                 if (vandVinkel !== vandMal) {
                     var sg = vandMal > vandVinkel ? 1 : -1;
                     vandVinkel += sg * dt * Math.PI / 0.9;
@@ -26812,7 +26823,7 @@
         var ovanBtn = mkBtn('Ovanifrån');
         var sidaBtn = mkBtn('Från sidan');
         var snettBtn = mkBtn('Snett ovanifrån');
-        var snurrBtn = mkBtn('Snurra');
+        var snurrBtn = mkBtn(VY_TEXT);
         // Kryssrutorna ligger uppe till höger på scenen (under den på smal skärm).
         var val = document.createElement('div');
         val.className = 'ms-scenval';
@@ -27127,13 +27138,14 @@
                 uppdateraSpetsar();
             }
             function vridTill(l) {
-                snurr = false; snurrBtn.textContent = 'Snurra';
+                snurr = false; snurrBtn.textContent = VY_TEXT;
                 // ta kortaste vägen runt i sidled
                 var dy = l.yaw - vy.yaw;
                 dy = Math.atan2(Math.sin(dy), Math.cos(dy));
                 mal = { yaw: vy.yaw + dy, pitch: l.pitch };
                 kick();
             }
+            var vandring = skapaVandring(vy, function () { return -0.57; });
             var drag = null;
             canvas.addEventListener('pointerdown', function (e) {
                 if (e.button && e.button !== 0) return;
@@ -27154,6 +27166,7 @@
             function slapp(e) {
                 if (!drag || e.pointerId !== drag.id) return;
                 drag = null;
+                if (snurr) vandring.borja();
                 canvas.style.cursor = 'grab';
             }
             canvas.addEventListener('pointerup', slapp);
@@ -27164,7 +27177,9 @@
             snettBtn.addEventListener('click', function () { vridTill(LAGEN.snett); });
             snurrBtn.addEventListener('click', function () {
                 snurr = !snurr; mal = null;
-                snurrBtn.textContent = snurr ? 'Stanna' : 'Snurra';
+                if (snurr) snurrBtn.style.minWidth = snurrBtn.offsetWidth + 'px';   // raden ska inte hoppa
+                snurrBtn.textContent = snurr ? 'Stanna' : VY_TEXT;
+                if (snurr) vandring.borja();
                 kick();
             });
             runtChk.addEventListener('change', function () { runt.visible = runtChk.checked; kick(); });
@@ -27200,7 +27215,7 @@
                 var dt = senast ? Math.min(0.05, (tid - senast) / 1000) : 0;
                 senast = tid;
                 var fler = false;
-                if (snurr && !drag) { vy.yaw += dt * 0.6; fler = true; }
+                if (snurr && !drag) { vandring.steg(dt); fler = true; }
                 if (mal) {
                     var k = 1 - Math.pow(0.002, dt);
                     vy.yaw += (mal.yaw - vy.yaw) * k;
@@ -27250,6 +27265,7 @@
                 }, { threshold: 0.05 }).observe(card);
             }
             card._slinga3d = {
+                vy: function () { return { yaw: vy.yaw, pitch: vy.pitch }; },
                 satt: function (yaw, pitch) { vy.yaw = yaw; vy.pitch = pitch; mal = null; snurr = false; tillampa(); renderer.render(sc, cam); }
             };
             tillampa();

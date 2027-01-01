@@ -15226,7 +15226,7 @@
                 var s = textSprite('I', BLUE);
                 s.position.set(LX - 2.4, Y1 + 1.2, LZ);
                 hand.add(s);
-                strom = { upp: spets, ned: spetsNed, etikett: s, yUpp: Y1 + 1.2, yNed: Y0 - 1.2 };
+                strom = { upp: spets, ned: spetsNed, etikett: s };
             })();
 
             // ---- fältlinjerna: ringar runt ledaren med pilar moturs ----
@@ -15281,7 +15281,9 @@
             function satStrom() {
                 strom.upp.visible = uppat;
                 strom.ned.visible = !uppat;
-                strom.etikett.position.y = uppat ? strom.yUpp : strom.yNed;
+                // I står alltid vid ledarens övre ände, på andra sidan om
+                // underarmen: nedtill hamnar det på fältlinjerna ovanifrån sett.
+                strom.etikett.position.x = uppat ? LX - 2.4 : LX + 2.4;
                 faltPilar.forEach(function (f) {
                     f.kon.quaternion.setFromUnitVectors(UPP, uppat ? f.dir : f.dir.clone().negate());
                 });

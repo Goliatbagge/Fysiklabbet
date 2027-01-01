@@ -15018,9 +15018,10 @@
             controls.appendChild(l);
             return c;
         }
+        var VY_TEXT = 'Visa från olika håll';
         var vandBtn = mkBtn('Vänd strömmen');
         var figurBtn = mkBtn('Vrid tillbaka');
-        var snurrBtn = mkBtn('Snurra');
+        var snurrBtn = mkBtn(VY_TEXT);
         var faltChk = mkCheck('Visa fältlinjer', true);
         card.appendChild(controls);
 
@@ -15311,6 +15312,29 @@
             var FIGUR = { yaw: -0.45, pitch: 0.38 };
             var vy = { yaw: FIGUR.yaw, pitch: FIGUR.pitch }, mal = null, snurr = false;
             function tillampa() { rot.rotation.set(vy.pitch, vy.yaw, 0, 'XYZ'); }
+            // "Visa från olika håll": blicken vandrar fram och tillbaka i sidled
+            // och höjdled, från nästan rakt ovanifrån till snett underifrån.
+            // Den går ALDRIG varv på varv kring ledaren: då ser det ut som om
+            // magnetfältet roterar (påpekat 2027-01-01). Sinustermerna har
+            // olika takt, så att rörelsen blir oregelbunden.
+            var vandr = { t: 0, fart: 0, dy: 0, dp: 0 };
+            function vandraYaw(t) { return -0.26 + 0.34 * Math.sin(0.61 * t) + 0.15 * Math.sin(1.03 * t + 0.8); }
+            function vandraPitch(t) { return 0.36 + 0.78 * Math.sin(0.47 * t) + 0.20 * Math.sin(0.89 * t + 2.1); }
+            // Börja i den vy som visas: avståndet till banan tonas ut i steg().
+            function borjaVandra() {
+                var d = vy.yaw - vandraYaw(vandr.t);
+                vandr.dy = Math.atan2(Math.sin(d), Math.cos(d));
+                vandr.dp = vy.pitch - vandraPitch(vandr.t);
+                vandr.fart = 0;
+            }
+            function vandra(dt) {
+                vandr.fart = Math.min(1, vandr.fart + dt / 1.2);
+                vandr.t += dt * vandr.fart;
+                var k = Math.exp(-dt * vandr.fart / 1.2);
+                vandr.dy *= k; vandr.dp *= k;
+                vy.yaw = vandraYaw(vandr.t) + vandr.dy;
+                vy.pitch = Math.max(-1.45, Math.min(1.45, vandraPitch(vandr.t) + vandr.dp));
+            }
             var drag = null;
             canvas.addEventListener('pointerdown', function (e) {
                 if (e.button && e.button !== 0) return;
@@ -15331,13 +15355,14 @@
             function slapp(e) {
                 if (!drag || e.pointerId !== drag.id) return;
                 drag = null;
+                if (snurr) borjaVandra();
                 canvas.style.cursor = 'grab';
             }
             canvas.addEventListener('pointerup', slapp);
             canvas.addEventListener('pointercancel', slapp);
 
             figurBtn.addEventListener('click', function () {
-                snurr = false; snurrBtn.textContent = 'Snurra';
+                snurr = false; snurrBtn.textContent = VY_TEXT;
                 var d = FIGUR.yaw - vy.yaw;
                 d = Math.atan2(Math.sin(d), Math.cos(d));
                 mal = { yaw: vy.yaw + d, pitch: FIGUR.pitch };
@@ -15345,7 +15370,9 @@
             });
             snurrBtn.addEventListener('click', function () {
                 snurr = !snurr; mal = null;
-                snurrBtn.textContent = snurr ? 'Stanna' : 'Snurra';
+                if (snurr) snurrBtn.style.minWidth = snurrBtn.offsetWidth + 'px';   // raden ska inte hoppa
+                snurrBtn.textContent = snurr ? 'Stanna' : VY_TEXT;
+                if (snurr) borjaVandra();
                 kick();
             });
             faltChk.addEventListener('change', function () { faltGrupp.visible = faltChk.checked; kick(); });
@@ -15373,7 +15400,7 @@
                 var dt = senast ? Math.min(0.05, (tid - senast) / 1000) : 0;
                 senast = tid;
                 var fler = false;
-                if (snurr && !drag) { vy.yaw += dt * 0.7; fler = true; }
+                if (snurr && !drag) { vandra(dt); fler = true; }
                 if (vandVinkel !== vandMal) {
                     var sg = vandMal > vandVinkel ? 1 : -1;
                     vandVinkel += sg * dt * Math.PI / 0.9;
@@ -15424,6 +15451,7 @@
             }
 
             card._tumregel = {
+                vy: function () { return { yaw: vy.yaw, pitch: vy.pitch }; },
                 satt: function (yaw, pitch) { vy.yaw = yaw; vy.pitch = pitch; mal = null; snurr = false; tillampa(); ritaAlla(); },
                 vand: function (v) { vandVinkel = v; satVand(); ritaAlla(); }
             };

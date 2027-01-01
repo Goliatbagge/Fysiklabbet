@@ -233,7 +233,12 @@ window.SIM_NAMES = {
     { name: 'Magneten i kopparröret', href: 'fysik2-magnetror-app.html', desc: 'Släpp två likadana magneter samtidigt, en genom ett kopparrör och en genom ett plaströr, och se skillnaden: virvelströmmarna i kopparväggen bromsar magneten så att den sjunker med konstant fart, tills den lämnar rörmynningen och faller fritt sista biten. Se strömmarna virvla runt röret och magnetfältet de skapar inuti det, visa krafterna, ställ in varje rör för sig och jämför farten i v–t-diagrammet.',
       kw: ['elektromagnetism','virvelström','virvelströmmar','induktion','lenz','lenz lag','kopparrör','rör','magnet','fallande magnet','magnetbroms','broms','plaströr','aluminiumrör','gränshastighet','koppar','fritt fall','flöde','flödesändring'] },
   ],
-  'fysik2-em-stralning.html': 'Det elektromagnetiska spektrumet',
+  'fysik2-em-stralning.html': [
+    { name: 'Det elektromagnetiska spektrumet', desc: 'Dra i spektrumet och ändra amplituden. Se hur våglängden, frekvensen och fotonenergin hänger ihop.',
+      kw: ['vågor','modern fysik','elektromagnetisk strålning','elektromagnetiska spektrumet','em-spektrum','spektrum','ljusintensitet','amplitud','infrarött','ultraviolett','mikrovågor','våglängd','frekvens','energi','radio','ljus','gamma','röntgen','foton'] },
+    { name: 'Från radio till gamma', href: 'radio-till-gamma.html', desc: 'Följ vågen genom 14 exempel, från radiosändaren i Grimeton till en foton från rymden, medan världen omkring den zoomas in. Räkna själv på varje exempel.',
+      kw: ['vågor','modern fysik','elektromagnetisk strålning','elektromagnetiska spektrumet','spektrum','våglängd','frekvens','fotonenergi','foton','radiovågor','grimeton','fm-radio','mikrovågsugn','bakgrundsstrålning','värmestrålning','fjärrkontroll','svartljus','uv-c','ozonlagret','röntgen','pet','gammastrålning','joniserande strålning','plancks konstant','elektronvolt','storleksordning','skala'] },
+  ],
   'fysik2-dubbelspalt.html': 'Dubbelspaltexperimentet',
   'fysik2-wiens-lag.html': 'Wiens förskjutningslag',
   'fysik2-brytning-app.html': 'Brytningslagen',

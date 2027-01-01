@@ -70,6 +70,10 @@ function entryFor(primary, target) {
     return null;
 }
 
+// Helskärmsupplevelser med eget sidhuvud ritar ingen avsnittsrad. De måste
+// i stället själva länka till avsnittets teori och till de andra simuleringarna.
+const EGET_SIDHUVUD = ['radio-till-gamma.html'];
+
 const problems = [];
 
 for (const p of pairs) {
@@ -84,11 +88,17 @@ for (const p of pairs) {
         // via document.write med cache-buster ("…js?v=' + window.__CB"), så
         // leta efter filnamnet i sig — inte efter ett exakt src-attribut.
         const html = fs.readFileSync(full, 'utf8');
-        if (!html.includes('section-nav.js')) {
+        const egen = EGET_SIDHUVUD.includes(file);
+        if (egen) {
+            for (const mal of ['katalog.html?id='].concat([p.href].concat(p.extra).filter(x => x !== file))) {
+                if (!html.includes('href="' + mal)) problems.push(`${label}: ${file} har eget sidhuvud men saknar länk till ${mal}`);
+            }
+        }
+        if (!egen && !html.includes('section-nav.js')) {
             problems.push(`${label}: ${file} laddar inte section-nav.js — ` +
                 `avsnittsraden ritas aldrig, så den andra simuleringen går inte att nå`);
         }
-        if (!html.includes('data/katalog.js')) {
+        if (!egen && !html.includes('data/katalog.js')) {
             problems.push(`${label}: ${file} laddar inte data/katalog.js — ` +
                 `section-nav.js kan då inte slå upp avsnittet`);
         }

@@ -456,7 +456,7 @@
    ]
   }
  ],
- "fysik2-em-stralning.html": "Electromagnetic radiation",
+ "fysik2-em-stralning.html": [{ "name": "Electromagnetic radiation" }],
  "fysik2-dubbelspalt.html": "The double-slit experiment",
  "fysik2-wiens-lag.html": "Wien's displacement law",
  "fysik2-brytning-app.html": "The law of refraction",

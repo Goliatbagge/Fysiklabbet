@@ -64,6 +64,9 @@ const WHITELIST = {
     // Ihåliga konturtal (stoppnumren) på rymdens nästan svarta botten
     // (--bg: #020307): genomskinlig fyllning, tunn halvgenomskinlig vit
     // kant. Konturen ÄR tecknet, ingen halo runt mörk text på papper.
+    'radio-till-gamma.html': [
+        "bx.lineWidth = 2; bx.strokeStyle = '#fff'; bx.stroke();", // draghandtaget i spektrumet, på nästan svart botten
+    ],
     'ljusresan.html': [
         '.s-nr { font-family: var(--disp); font-weight: 300;',
         '.d-nr { font-family: var(--disp); font-weight: 300;',

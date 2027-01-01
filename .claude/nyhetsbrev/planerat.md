@@ -599,3 +599,9 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   Rätt frekvens är viktigare än hög ljudnivå, och ett tjockt glas håller ändå.
   I ultrarapid syns hur ljudets förtätningar trycker på glaset i takt med svängningen.
   Skriv "simulering", aldrig "minisimulering". Bocka av här när brevet är skrivet.
+
+- **Ny simulering: Från radio till gamma (2027-01-01).** Fysik nivå 2, avsnittet
+  Elektromagnetiska vågor och ljus, `radio-till-gamma.html`. Dra i det
+  elektromagnetiska spektrumet och se vågen krympa från 17 kilometer till mindre
+  än en proton, medan världen omkring den zoomas in. 14 exempel att räkna på,
+  och lugn musik som kan slås på. Bocka av här när brevet är skrivet.

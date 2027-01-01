@@ -1,0 +1,36 @@
+03:15:02  [idag] === Nyhetsjobb: start (2027-01-01) ===
+03:15:04  [idag] Dagens nyhet finns (förberedd i går).
+03:15:04  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2027-01-01) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:28:29  [idag] Artikeln för 2027-01-02 är klar och committad på grenen `nyhetsjobb` (4c5a7e4c). Jag har inte pushat och inte skickat något mejl.
+03:28:29  [idag] 
+03:28:29  [idag] **Artikeln:** "Drygt tre ton flytande argon djupt nere i en gruva har fångat neutriner från solen på ett nytt sätt" (Partikelfysik), id `2027-01-02-argonet-som-fangade-solneutrinerna`. Datumgrinden döljer den till midnatt.
+03:28:29  [idag] - **Nyheten:** detektorn DEAP-3600 byggdes för att leta efter mörk materia. I data från 2016 till 2020 hittade forskarna sex händelser som passar med att en neutrino från solen gjort om en argonkärna till kalium. Bakgrunden väntades ge ungefär en halv händelse. Resultatet är 4,0 sigma, vilket räknas som belägg men inte som en upptäckt.
+03:28:29  [idag] - **Källor:** Phys.org 31 december 2026 och studien i Phys. Rev. Lett. 137, 231001 (30 november 2026, granskad). Jag läste studien i fulltext i förtrycket på arXiv.
+03:28:29  [idag] - **Granne:** artikeln 2027-01-01 handlar om mekanik, och partikelfysik förekom senast 2026-12-25.
+03:28:29  [idag] - **Bild:** ett riktigt foto av detektorn under bygget från Wikimedia Commons (Mark Ward, CC BY-SA 3.0), beskuret till 16:9. Ingen AI-bild.
+03:28:29  [idag] 
+03:28:29  [idag] **Granskningen:** både utgivaren och fysikgranskaren sa först RÄTTA FÖRST och godkände sedan den rättade versionen. De viktigaste rättningarna:
+03:28:29  [idag] - Ingressen kallade först alla sex händelser för neutriner. Nu står det att de passar med neutriner, och att bakgrunden väntades ge en halv händelse.
+03:28:29  [idag] - "Bevis" byttes mot "belägg" genomgående, och ett citat som var förstärkt i översättningen rättades.
+03:28:29  [idag] - Det framgår nu att den sjätte händelsen togs med i efterhand.
+03:28:29  [idag] - Faktarutan sa att bor-8-neutrinerna har mest energi av solneutrinerna, vilket var fel. Texten är rättad.
+03:28:29  [idag] 
+03:28:29  [idag] **Övrigt:**
+03:28:29  [idag] - **Ordlistan:** nytt uppslag "verkningstvärsnitt". Formerna "sigma" och "scintillationsljus" har lagts till i befintliga uppslag.
+03:28:29  [idag] - **Kön:** tre nya uppslag i `ko.md`. Brevteasern om kattens spinnande rördes inte.
+03:28:29  [idag] - **Loggar:** `publicerat.md` och `granskningar.md` är uppdaterade.
+03:28:29  [idag] - **Verifierare:** navigation, begrepp, matte, språk och hårt mellanslag är alla gröna.
+03:28:29  [idag] - **Skärmdump:** förhandsvisningen renderar rätt. En tidigare version hade trasiga formler, och det är rättat.
+03:28:29  [idag] - **Bygget:** `build-nyheter-og.js` ändrade radsluten i en mängd andra delningssidor och i18n-filer. De är inte med i committen, och jag har återställt dem.
+03:28:30  [idag] Claude avslutade med kod 0
+03:28:37  [idag] Pushat till main.
+03:28:37  [idag] Artikel 2027-01-02 pushad: 2027-01-02-argonet-som-fangade-solneutrinerna
+03:30:07  [idag] https://fysiklabbet.se/nyheter.html?forhand=2027-01-02-argonet-som-fangade-solneutrinerna
+03:30:07  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2027-01-02).
+03:30:07  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:31:03  [idag] Mejlet skickades till [ägaren] (meddelande-id `1a2cf160d3c6bc1f`), och kvittofilen är skriven.
+03:31:03  [idag] Claude avslutade med kod 0
+03:31:03  [idag] Mejlet till ägaren är skickat.
+03:31:03  [idag] === Nyhetsjobb: slut ===

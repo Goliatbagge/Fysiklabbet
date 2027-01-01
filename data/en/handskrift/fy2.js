@@ -210,6 +210,13 @@ I18N.add({
   'pekfingret: fältet in i planet': 'index finger: field into the plane',
   'långfingret: kraften åt vänster': 'middle finger: force to the left',
   'Svar: 31 fN åt vänster': 'Answer: 31 fN to the left',
+  'Svar: 0 N, ingen magnetisk kraft': 'Answer: 0 N, no magnetic force',
+  'Bara komposanten vinkelrätt mot fältet ger kraft': 'Only the component perpendicular to the field gives a force',
+  'v_⊥=v·sin 45°=2,4·10^6·sin 45° m/s': 'v_⊥=v·sin 45°=2.4·10^6·sin 45° m/s',
+  '≈2,2·10^−^1^4 N=22 fN': '≈2.2·10^−^1^4 N=22 fN',
+  'pekfingret: fältet åt vänster': 'index finger: field to the left',
+  'långfingret: kraften ut ur papperet': 'middle finger: force out of the paper',
+  'Svar: 22 fN rakt ut ur papperet': 'Answer: 22 fN straight out of the paper',
   // hogerhand
   'a) Högerhandsregeln': 'a) The right-hand rule',
   'tummen: strömmen in i planet': 'thumb: current into the plane',

@@ -1074,6 +1074,9 @@
                              [55, 54]],
                             [[77, 38], [71, 46], [66, 53], [62, 61], [61, 70],
                              [65, 80], [71, 90], [73, 98], [80, 101], [87, 95]]] },
+    /* index för komposanter: vinkelrätt mot (⊥) och parallellt med (∥) */
+    '⊥': { w: 84, strokes: [[[46, 34], [46, 98]], [[18, 99], [76, 98]]] },
+    '∥': { w: 66, strokes: [[[24, 34], [23, 104]], [[46, 34], [45, 104]]] },
     /* pi: tvärstreck först, sedan vänsterbenet och högerbenet med fot */
     'π': { w: 92, strokes: [[[14, 54], [82, 51]],
                             [[34, 54], [28, 100]],
@@ -32488,7 +32491,9 @@
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
   }
 
-  /* ---------------- scen: magnetisk kraft på en elektron (fy2-3.4 Ex 1)
+  /* ---------------- scen: magnetisk kraft på laddade partiklar (fy2-3.4 Ex 1)
+   * a) elektron vinkelrätt mot fältet, b) proton parallellt med fältet
+   * (ingen kraft), c) proton i 45° mot fältlinjerna (bara v_⊥ räknas).
    * Beloppet ur F = q·v·B och riktningen ur högerhandsregeln. Elektronen
    * är NEGATIV, så strömriktningen är motsatt hastigheten — det är den
    * vanligaste fällan och får en egen tanke. */
@@ -32500,6 +32505,7 @@
     /* uppgiftens figur är given: den står färdig från början (REGEL
      * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
     forritad(T, function () {
+      T.str('a)', padL, 62);
       T.kryssfalt(120, 82, 404, 258, 6, 4);
       T.pause(150);
       T.circle(ex, ey, 13);
@@ -32606,6 +32612,171 @@
       [[cfg.jul ? 'Rimligt! Rudolf märker inget.' : 'Rimligt!']]
     ]));
     T.underline(T.str('Svar: 31 fN åt vänster', padL, y), y);
+    T.stepEnd();
+
+    /* ---- b) protonen parallellt med fältet: ingen kraft ----
+     * Uppgiftens figurer b) och c) står färdiga från början, med bokstaven
+     * ovanför. Fältet pekar åt vänster, spetsen sitter på fältlinjen. */
+    function faltet(fy) {
+      for (var j = 0; j < 3; j++) {
+        var yy = fy + j * 72;
+        T.line([120, yy], [404, yy]);
+        T.arrowHead(168, yy, 200, yy, 10);
+      }
+      T.lbl('B', 164, fy - 18);
+    }
+    function proton(x, yy) {
+      T.circle(x, yy, 13);
+      T.line([x - 6, yy], [x + 6, yy]);
+      T.line([x, yy - 6], [x, yy + 6]);
+    }
+    function rubrikFormel(yy) {
+      T.str('Magnetisk kraft på laddning', padL, yy, null, 0.62);
+      T.pause(300);
+      yy += 2.35 * F;
+      T.str('F=q·v_⊥·B', padL, yy);
+      return yy;
+    }
+
+    var fb = y + 230;
+    forritad(T, function () {
+      T.str('b)', padL, fb - 24);
+      faltet(fb);
+      proton(240, fb + 36);
+      T.arrow([256, fb + 36], [330, fb + 36]);
+      T.lbl('v', 340, fb + 42);
+    });
+
+    y = fb + 372;
+    T.tanke(T.bubble(120, fb + 204, bw, [
+      [['Protonen rör sig rakt emot']],
+      [['fältet, alltså parallellt med']],
+      [['fältlinjerna. Ingen del av']],
+      [['hastigheten är vinkelrät.']]
+    ]));
+    rubrikFormel(y);
+    T.stepEnd();
+    y += 2.35 * F + adv + 0.7 * F;
+    T.str('v_⊥=0', padL, y);
+    T.stepEnd();
+    y += adv + 0.7 * F;
+    T.str('F=q·0·B=0', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Det gäller hur snabb protonen']],
+      [['än är och hur starkt fältet']],
+      [['än är.']]
+    ]));
+    T.underline(T.str('Svar: 0 N, ingen magnetisk kraft', padL, y), y);
+    T.stepEnd();
+
+    /* ---- c) protonen snett mot fältet ---- */
+    var fc = y + 230, qx = 226, qy = fc + 108, KL = 92;
+    forritad(T, function () {
+      T.str('c)', padL, fc - 24);
+      faltet(fc);
+      proton(qx, qy);
+      T.arrow([qx + 12, qy - 12], [qx + KL, qy - KL]);
+      T.lbl('v', qx + KL + 8, qy - KL + 4);
+      /* vinkelbågen med medelpunkt där v skär den mittersta fältlinjen */
+      var hx = qx + 36, hy = qy - 36, bp = [];
+      for (var i = 0; i <= 6; i++) {
+        var v = i / 6 * Math.PI / 4;
+        bp.push([hx + 28 * Math.cos(v), hy - 28 * Math.sin(v)]);
+      }
+      acts.push({ kind: 'stroke', pts: bp, color: null });
+      T.lbl('45°', hx + 38, hy - 8);
+    });
+
+    T.tanke(T.bubble(120, fc + 204, bw, [
+      [['Jag delar upp hastigheten i en']],
+      [['komposant längs fältet och en']],
+      [['vinkelrätt mot det.']]
+    ]));
+    T.dashArrow([qx + 16, qy], [qx + KL, qy], BLUE);
+    T.lbl('v_∥', qx + KL + 8, qy + 8, BLUE);
+    T.pause(200);
+    T.dashArrow([qx, qy - 16], [qx, qy - KL], BLUE);
+    T.lbl('v_⊥', qx - 38, qy - KL + 34, BLUE);
+    T.stepEnd();
+
+    y = fc + 372;
+    T.tanke(T.bubble(120, fc + 204, bw, [
+      [['Komposanten längs fältet ger']],
+      [['ingen kraft, precis som i b).']],
+      [['Bara ', 0], ['v', 1], ['⊥ räknas.', 0]]
+    ]));
+    T.str('Bara komposanten vinkelrätt mot fältet ger kraft', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.35 * F;
+    T.str('F=q·v_⊥·B', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.5 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['v', 1], ['⊥ är motstående katet till', 0]],
+      [['45° och ', 0], ['v', 1], [' är hypotenusan, så', 0]],
+      [['jag använder sinus.']]
+    ]));
+    var klamC = valueBracket(acts, [
+      'q≈1,602·10^−^1^9 C',
+      'v_⊥=v·sin 45°=2,4·10^6·sin 45° m/s',
+      'B=0,080 T'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klamC.yEnd;
+
+    y += adv + 1.5 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ]));
+    T.str('F=1,602·10^−^1^9·2,4·10^6·sin 45°·0,080', padL, y, null, 0.86);
+    T.stepEnd();
+    y += adv + 0.7 * F;
+    T.str('=2,175·10^−^1^4 N', padL, y);
+    T.stepEnd();
+    T.tanke(T.bubble(140, T.bubbleTop(y + 0.3 * F), bw, [
+      [['Kraften blir mindre än i a),']],
+      [['eftersom bara en del av']],
+      [['hastigheten är vinkelrät.']],
+      [['Rimligt!']]
+    ]));
+    y += adv + 0.9 * F;
+    T.str('≈2,2·10^−^1^4 N=22 fN', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Protonen är positiv, så']],
+      [['strömriktningen är densamma']],
+      [['som för ', 0], ['v', 1], ['⊥: uppåt.', 0]]
+    ]));
+    T.str('Högerhandsregeln', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    T.str('tummen: strömmen uppåt', padL, y, null, 0.62);
+    T.stepEnd();
+    y += 1.35 * F;
+    T.str('pekfingret: fältet åt vänster', padL, y, null, 0.62);
+    T.stepEnd();
+    y += 1.35 * F;
+    T.str('långfingret: kraften ut ur papperet', padL, y, null, 0.62);
+    T.stepEnd();
+
+    T.tanke(T.bubble(120, T.bubbleTop(y), bw, [
+      [['Jag ritar in kraften i figuren.']],
+      [['En ring med en prick betyder']],
+      [['ut ur papperet.']]
+    ]));
+    T.symUt(qx - 42, qy, 11, BLUE);
+    T.lbl('F', qx - 78, qy + 7, BLUE);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.underline(T.str('Svar: 22 fN rakt ut ur papperet', padL, y), y);
     T.stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
@@ -54329,6 +54500,9 @@
        * teorins .lab-block-figur såväl som provens .np-figur */
       '.hk-upg-inner .lab-block-figur,.hk-upg-inner .np-figur{float:right;' +
         'max-width:40%;margin:0 0 4px 18px}' +
+      /* flera figurer i samma ruta (a, b, c): plats för dem på EN rad, så att
+       * panelen hålls låg och kan ligga kvar (fy2-3.4 exempel 1) */
+      '.hk-upg-inner .lab-block-figur:has(svg ~ svg){max-width:52%;padding:0}' +
       '.hk-upg-inner::after{content:"";display:block;clear:both}' +
       /* figuren får en fast höjd i förhållande till skärmen (växer på en
        * stor duk, precis som texten); viewBox håller proportionerna.

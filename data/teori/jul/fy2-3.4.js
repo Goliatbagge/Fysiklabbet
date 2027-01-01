@@ -151,16 +151,15 @@ module.exports = function (md) {
          'Dags att ta av högervanten! Kraftens riktning bestäms med **högerhandsregeln**. Om man håller upp'],
 
         // Exempel 1
-        ['::: exempel "Exempel 1: Magnetisk kraft på en elektron (Grund)"\n' +
-         '**Bestäm den magnetiska kraftens storlek och riktning på elektronen i\n' +
-         'figuren. Elektronen rör sig med hastigheten 2,4 Mm/s och den magnetiska\n' +
-         'flödestätheten är 0,080 T.**',
+        ['::: exempel "Exempel 1: Magnetisk kraft på laddade partiklar (Grund)"\n' +
+         '**Partiklarna i figurerna har hastigheten 2,4 Mm/s, och den magnetiska\n' +
+         'flödestätheten är 0,080 T. Bestäm',
          '::: exempel "Exempel 1: Rudolfs röda mule (Grund)"\n' +
          '**Rudolfs mule har slocknat, så nissarna har satt dit en röd neonlampa.\n' +
          'I lampan rör sig elektroner. En nisse håller en stark magnet nära mulen.\n' +
-         'Figuren visar en av elektronerna i lampan. Den har hastigheten 2,4 Mm/s,\n' +
-         'och den magnetiska flödestätheten är 0,080 T. Bestäm den magnetiska\n' +
-         'kraftens storlek och riktning på elektronen.**'],
+         'Figur a) visar en av elektronerna i lampan. I verkstaden provar nissarna\n' +
+         'också med protoner, i figur b) och c). Alla partiklarna har hastigheten\n' +
+         '2,4 Mm/s, och den magnetiska flödestätheten är 0,080 T. Bestäm'],
         [fig1, rudolf(fig1)],
         ['typ: kraftelektron\n', 'typ: kraftelektron\njul: ja\n'],
 

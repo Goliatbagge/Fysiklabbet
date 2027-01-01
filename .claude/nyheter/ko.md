@@ -15,6 +15,15 @@ Format per post:
 - **Matematisk modell förklarar varför en katt kan spinna länge (Blyuss och Kyrychko)** **[BREVTEASER]** (nominerad 2026-12-27 när friktionen i glas löstes in 2026-12-28: varför en katt kan spinna så länge och så jämnt går att säga i en mening och lockar en 16-åring) — biofysik/svängningar, självsvängande stämband. K. B. Blyuss och Y. N. Kyrychko, ”Mathematical model of cat purring”, Phys. Rev. E (22 december 2026), DOI 10.1103/37y1-ms8v, öppen CC BY 4.0 enligt Crossref (fulltexten ej läst än). OBS biofysik/biomekanik senast 2026-12-17. Källa: https://phys.org/news/2026-12-cat-purring-math.html
   (tillagd 2026-12-23)
 
+- **En ovanlig kärnrekyl med hög energi har fått teoretiker att föreslå en ny grundläggande kraft (Phys.org 2026-12-30)** — partikelfysik; OBS partikelfysik 2027-01-02 (DEAP) och 2026-12-25, vänta minst en vecka. Originalet ej kontrollerat. Källa: https://phys.org/news/2026-12-unusual-high-energy-nuclear-recoil.html
+  (tillagd 2027-01-01)
+
+- **En ljuspuls vänder elektronernas spinn utan magnetfält (Phys.org 2026-12-29)** — magnetism/kvantfysik. Originalet ej kontrollerat. Källa: https://phys.org/news/2026-12-pulse-reverses-electron-alignment-magnetic.html
+  (tillagd 2027-01-01)
+
+- **Lins-inspirerad metod kan skapa jättelika kvanttillstånd med över 10 000 fotoner (Phys.org 2026-12-28)** — kvantoptik. Originalet ej kontrollerat. Källa: https://phys.org/news/2026-12-lens-approach-giant-quantum-states.html
+  (tillagd 2027-01-01)
+
 - **CMS hittar en ny familj av exotiska partiklar som bara består av charmkvarkar (CMS, LHC)** — partikelfysik, kvarkar och färgladdning; OBS partikelfysik 2026-12-25. Originalet ej kontrollerat. Källa (Phys.org 2026-12-30): https://phys.org/news/2026-12-family-exotic-particles-charm-quarks.html
   (tillagd 2026-12-31)
 

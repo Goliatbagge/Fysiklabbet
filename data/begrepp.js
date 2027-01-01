@@ -3391,7 +3391,7 @@ window.BEGREPP = [
   {
     id: 'scintillator',
     term: 'Scintillator',
-    former: ['scintillator', 'scintillatorn', 'scintillatorer', 'scintillatorerna', 'scintillatorvätska', 'scintillatorvätskan', 'vätskescintillator', 'vätskescintillatorn', 'scintillation', 'scintillationen'],
+    former: ['scintillator', 'scintillatorn', 'scintillatorer', 'scintillatorerna', 'scintillatorvätska', 'scintillatorvätskan', 'vätskescintillator', 'vätskescintillatorn', 'scintillation', 'scintillationen', 'scintillationsljus', 'scintillationsljuset'],
     kort: 'Ett ämne som blinkar till med en liten ljusglimt varje gång en partikel far igenom det. Genom att mäta glimtarna kan man räkna partiklar som annars är helt osynliga.',
     relaterade: ['invers-betasonderfall', 'neutrino', 'radioaktivt-sonderfall'],
     body: [
@@ -5565,7 +5565,7 @@ window.BEGREPP = [
   {
     id: 'statistisk-signifikans',
     term: 'Statistisk signifikans',
-    former: ['statistisk signifikans', 'statistiska signifikansen', 'signifikans', 'signifikansen', 'tre sigma', 'fem sigma'],
+    former: ['statistisk signifikans', 'statistiska signifikansen', 'signifikans', 'signifikansen', 'tre sigma', 'fem sigma', 'sigma'],
     kort: 'Ett mått på hur sällan slumpen ensam skulle ge ett lika avvikande mätresultat, om det man letar efter inte fanns. Inom partikelfysiken anges den i standardavvikelser, och fem standardavvikelser krävs för att kalla något en upptäckt.',
     relaterade: ['standardmodellen', 'higgsbosonen'],
     body: [
@@ -6279,6 +6279,18 @@ window.BEGREPP = [
       { type: 'p', html: 'Tänk dig att du får en hög med tusen fotografier av djur, utan några namn på. Ingen har sagt vilka som är katter och vilka som är hundar. Ändå skulle du snart kunna sortera dem i högar efter vad som liknar vad. Det är oövervakad inlärning: att hitta grupper och samband i något utan facit.' },
       { type: 'p', html: 'Motsatsen kallas övervakad inlärning. Där får systemet både exemplen och de rätta svaren, till exempel tusen bilder som var och en är märkt katt eller hund, och lär sig genom att jämföra sina gissningar med svaren. Det fungerar bra, men kräver att någon först har märkt alla exempel. Oövervakad inlärning klarar sig utan det och används för att hitta mönster som ingen visste fanns, till exempel grupper av stjärnor med liknande rörelser eller kunder med liknande köpvanor.' },
       { type: 'p', html: 'Levande varelser lär sig ofta på det här sättet: de anpassar sig efter det de utsätts för utan att någon rättar dem. Därför försöker forskare också bygga material och mekanismer som lär sig oövervakat, genom att deras egenskaper ändras av sig själva efter de krafter och signaler som omgivningen ger.' }
+    ]
+  },
+  {
+    id: 'verkningstvarsnitt',
+    term: 'Verkningstvärsnitt',
+    former: ['verkningstvärsnitt', 'verkningstvärsnittet', 'verkningstvärsnitten'],
+    kort: 'Ett mått på hur sannolikt det är att en partikel reagerar med en annan när den passerar. Det anges som en tänkt träffyta: ju större yta, desto lättare är det att träffa.',
+    relaterade: ['neutrino', 'statistisk-signifikans'],
+    body: [
+      { type: 'p', html: 'Tänk dig att du kastar små kulor i blindo mot en vägg där det hänger några tavlor. Hur ofta du träffar en tavla beror på hur stor yta tavlorna täcker. Fysiker beskriver sannolikheten att en partikel ska reagera med en atomkärna på samma sätt: de låtsas att kärnan har en träffyta, och om partikeln passerar genom den ytan sker reaktionen. Den tänkta ytan kallas verkningstvärsnitt.' },
+      { type: 'p', html: 'Ytan behöver inte ha något att göra med hur stor kärnan verkligen är. Den beror på vilken reaktion det gäller och på partikelns energi. För neutriner är verkningstvärsnitten extremt små. När en neutrino från solen fångas av en argonkärna är det omkring 10<sup>−41</sup>&nbsp;cm<sup>2</sup>, och för många andra neutrinoreaktioner är det ännu mindre. Därför kan de flesta neutriner passera genom hela jorden utan att reagera en enda gång. Ett sätt att ändå se dem är att bygga mycket stora detektorer och vänta länge.' },
+      { type: 'p', html: 'Verkningstvärsnittet gör det möjligt att räkna ut hur många reaktioner man ska vänta sig. Antalet blir ungefär flödet av partiklar gånger verkningstvärsnittet gånger antalet atomkärnor i målet gånger tiden man mäter. Omvänt kan man mäta antalet reaktioner och räkna baklänges till verkningstvärsnittet, och på så sätt pröva teoretiska beräkningar av hur atomkärnor är uppbyggda.' }
     ]
   },
 ];

@@ -107,6 +107,66 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2027-01-02-argonet-som-fangade-solneutrinerna",
+    date: "2027-01-02",
+    title: "Drygt tre ton flytande argon djupt nere i en gruva har fångat neutriner från solen på ett nytt sätt",
+    deck: "Detektorn DEAP-3600 byggdes för att leta efter mörk materia. När forskarna gick igenom drygt tre års mätningar hittade de sex händelser som passar med att en neutrino från solen slagit ned i en argonkärna och gjort om den till kalium. Bakgrunden väntades ge ungefär en halv sådan händelse. Det är det första belägget för att flytande argon kan fånga solneutriner på det här sättet.",
+    category: "Partikelfysik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2027-01-02-argonet-som-fangade-solneutrinerna.jpg",
+    imageAlt: "En stor klotformad detektor under bygget, täckt av dussintals kopparfärgade rör som var och en har ett svart ljusrör med vit mitt. Klotet hänger inne i en cylindrisk ståltank med korrugerade väggar.",
+    imageCredit: "Foto: Mark Ward, DEAP-3600 under bygget 2014 (CC BY-SA 3.0, via Wikimedia Commons, beskuren)",
+    tags: ["partikelfysik", "neutriner", "solneutriner", "argon", "kalium", "bor-8", "neutrinoabsorption", "verkningstvärsnitt", "exciterat tillstånd", "gammastrålning", "scintillation", "mörk materia", "supernova", "deap-3600", "snolab", "physical review letters"],
+    sources: [
+      { name: "Phys.org: Experiment finds first evidence of solar neutrino absorption on argon (Ingrid Fadelli, 31 december 2026)", url: "https://phys.org/news/2026-12-evidence-solar-neutrino-absorption-argon.html" },
+      { name: "Physical Review Letters: den publicerade studien", url: "https://doi.org/10.1103/ss4t-vqxr" },
+      { name: "arXiv: förtrycket av studien (öppet)", url: "https://arxiv.org/abs/2605.12769" }
+    ],
+    research: {
+      citation: "P. Adhikari m.fl. (DEAP-samarbetet), ”First Evidence of Neutrino Absorption on Argon Using 8B Solar Neutrinos in DEAP-3600”, Physical Review Letters 137, 231001 (30 november 2026), DOI 10.1103/ss4t-vqxr",
+      url: "https://doi.org/10.1103/ss4t-vqxr"
+    },
+    larare: {
+      moment: [
+        { label: "Atomkärnan", href: "katalog.html?id=fy1-9.1" },
+        { label: "Massdefekt och bindningsenergi", href: "katalog.html?id=fy1-9.2" },
+        { label: "Radioaktivt sönderfall", href: "katalog.html?id=fy1-9.3" },
+        { label: "Standardmodellen", href: "katalog.html?id=fy1-9.6" }
+      ],
+      fragor: [
+        "Skriv reaktionen $\\nu_\\mathrm{e} + {}^{40}\\mathrm{Ar} \\rightarrow {}^{40}\\mathrm{K} + \\mathrm{e}^-$ och kontrollera att både laddningen och antalet nukleoner är lika stora före och efter. Vilken nukleon i argonkärnan har bytts mot vilken?",
+        "Enligt studien gäller $E_\\nu = E_\\mathrm{e} + E_\\gamma + 1{,}5\\ \\mathrm{MeV}$. Varför kan inte hela neutrinons energi mätas i detektorn, och vart tar de 1,5&nbsp;MeV vägen?",
+        "Forskarna väntade sig 0,48 bakgrundshändelser men såg sex händelser. Varför räknas det ändå bara som belägg och inte som en upptäckt, och vad skulle krävas för att nå gränsen för en upptäckt?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Genom din tumnagel passerar varje sekund flera miljoner neutriner som bildats när bor-8 sönderfallit i solens inre. Nästan alla går rakt igenom hela jorden utan att reagera med något. Nu har forskare i samarbetet DEAP-3600 hittat belägg för att några av dem kan fastna i flytande argon. När en sådan neutrino träffar en argonkärna gör den om kärnan till kalium, och det lämnar ett ljusspår som går att mäta. Resultatet publicerades i slutet av november i tidskriften <em>Physical Review Letters</em>.' },
+
+      { type: 'h2', text: 'En detektor för något helt annat' },
+      { type: 'p', html: 'DEAP-3600 står i det underjordiska laboratoriet SNOLAB, omkring två kilometer nere i en nickelgruva utanför Sudbury i Kanada. Berget ovanför stoppar nästan all kosmisk strålning. Detektorn är ett klot av akrylplast fyllt med 3&nbsp;269&nbsp;kg flytande argon, nedkylt till omkring −186&nbsp;°C. När en laddad partikel rusar genom argonet sänder det ut en kort ljusblixt, scintillationsljus. Ljuset fångas upp av 255 ljuskänsliga rör som sitter runt hela klotet, och ju mer energi partikeln lämnat efter sig, desto mer ljus.' },
+      { type: 'p', html: 'Egentligen byggdes detektorn för att leta efter mörk materia, i form av tänkta tunga partiklar som skulle knuffa till en argonkärna. Sådana knuffar ger svaga signaler. En neutrino från solen som fångas av argonet ger i stället en mycket kraftigare blixt, och en sådan infångning har ingen tidigare sett i en detektor för mörk materia. ”En av oss hittade R. S. Raghavans artikel från 1986 och ställde frågan: kan vi förstå bakgrunden vid höga energier så bra att vi blir känsliga för den här reaktionen?”, säger Andrew Erlandson vid Canadian Nuclear Laboratories och Carleton University till <em>Phys.org</em>.' },
+
+      { type: 'h2', text: 'Argon blir kalium' },
+      { type: 'p', html: 'Reaktionen som Raghavan föreslog skrivs $\\nu_\\mathrm{e} + {}^{40}\\mathrm{Ar} \\rightarrow {}^{40}\\mathrm{K} + \\mathrm{e}^-$. En elektronneutrino slår ned i en argonkärna, och en av kärnans neutroner blir en proton samtidigt som en elektron skjuts ut. Argon har 18 protoner och kalium 19, så kärnan har bytt grundämne men har kvar sina 40 nukleoner. Neutrinon själv försvinner, och därför kallas det att den absorberas. Bara elektronneutriner kan göra det här. På vägen från solen byter en stor del av neutrinerna sort, och en myon- eller tauneutrino skulle behöva skapa en myon eller en tauon i stället för en elektron. Till det räcker inte energin hos neutrinerna från solen.' },
+      { type: 'p', html: '”Kaliumkärnan deexciteras och sänder ut en kaskad av gammastrålar. Gammastrålarna ger tillsammans med den utsända elektronen en signal i vår detektor”, säger Michael Perry vid Carleton University. Kaliumkärnan hamnar nämligen i ett exciterat tillstånd och gör sig av med överskottsenergin som gammastrålning. Energin som mäts är summan av elektronens rörelseenergi och gammastrålningens energi. Dessutom går en bit av neutrinons energi åt till att skapa massa, eftersom kaliumkärnan och elektronen tillsammans har 1,5&nbsp;MeV mer viloenergi än argonkärnan. Neutrinons energi blir därför $E_\\nu = E_\\mathrm{e} + E_\\gamma + 1{,}5\\ \\mathrm{MeV}$.' },
+
+      { type: 'h2', text: 'Sex blixtar på tre år' },
+      { type: 'p', html: 'Forskarna gick igenom mätningar från november 2016 till mars 2020, sammanlagt 814,7&nbsp;dygn då detektorn samlade data. Innan de tittade på resultatet bestämde de att bara leta efter blixtar mellan 10,5 och 13,0&nbsp;MeV, vilket motsvarar neutriner med energier mellan 12,0 och 14,5&nbsp;MeV. Vid lägre energier dränks signalen av gammastrålning från neutroner som fångas in av atomkärnor i detektorn och dess omgivning, och vid högre energier av myoner från den kosmiska strålningen och de partiklar som myonerna slår loss i berget och i detektorn. Forskarna räknade med att bakgrunden skulle ge ungefär en halv händelse, 0,48.' },
+      { type: 'p', html: 'De hittade sex. Fem låg inom intervallet. Den sjätte hade två ljusblixtar och rekonstruerades till 13,1&nbsp;MeV. Den togs med i efterhand i ett utvidgat intervall för sådana händelser, eftersom detektorn ger dem något för hög energi. Blixtarna kom med 252&nbsp;nanosekunders mellanrum. Det stämmer med att kaliumkärnan först fastnat en stund i ett tillstånd med energin 1,64&nbsp;MeV, som i genomsnitt lever i 480&nbsp;nanosekunder, innan den sände ut resten av gammastrålningen. Sannolikheten att bakgrunden ensam skulle ge minst så många händelser motsvarar 4,0 sigma, ungefär en chans på 30&nbsp;000. Partikelfysiker kallar ett resultat över tre sigma för belägg och kräver fem sigma för att tala om en upptäckt. Därför skriver forskarna första belägget och inte första observationen.' },
+
+      { type: 'h2', text: 'Fler träffar än väntat' },
+      { type: 'p', html: 'Av antalet händelser räknade forskarna ut hur stor sannolikheten är att en neutrino fångas av en argonkärna. Den anges som ett verkningstvärsnitt, en tänkt träffyta runt kärnan, och blev $4{,}0 \\cdot 10^{-41}\\ \\mathrm{cm^2}$. Den yta en atom tar upp är ungefär 10<sup>25</sup> gånger större. Värdet är 2,4 gånger större än den beräkning från 2009 som forskarna jämförde med, som förutsade omkring 2,3 händelser. Med bara sex händelser är osäkerheten dock stor, och skillnaden mot beräkningen är för liten för att visa att beräkningen är fel. Beräkningar av den här reaktionen skiljer sig mycket åt, så mätningar behövs för att avgöra vilka som stämmer.' },
+      { type: 'p', html: 'Intresset för argon handlar inte bara om solen. När en stor stjärna kollapsar i en supernova strömmar enorma mängder neutriner ut. Många neutrinodetektorer som bygger på vatten eller vätskor som lyser fångar framför allt antineutriner, medan argon framför allt fångar elektronneutriner. Flera stora argondetektorer är på väg, bland dem DarkSide-20k i Italien och neutrinoexperimentet DUNE i USA. ”Det viktigaste bidraget i vår artikel är att vi ger experimentella belägg för ett nytt sätt att upptäcka neutriner med relativt låg energi, som de från solen och från supernovor”, säger Abhijit Garai vid Queen’s University.' },
+      { type: 'p', html: 'DEAP-samarbetet vill nu använda den fördröjda andra blixten för att skilja neutriner från bakgrund vid lägre energier, och fortsätta samla data.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Bor-8 bildas när beryllium-7 fångar en proton i solens kärna. Bara ungefär en av tiotusen solneutriner kommer från bor-8, men nästan alla solneutriner med hög energi kommer därifrån, med energier upp till omkring 15&nbsp;MeV.',
+        'Reaktionen i detektorn är den omvända mot den som skapat mycket av argonet på jorden. Kalium-40 i berggrunden fångar ibland en av sina egna elektroner och blir argon-40, och då sänds en neutrino ut.',
+        'Bland författarna finns Arthur B. McDonald, som fick Nobelpriset i fysik 2015 för att med Sudbury Neutrino Observatory i samma gruva ha visat att neutrinerna från solen byter sort.'
+      ] }
+    ]
+  },
+  {
     id: "2027-01-01-fjadrarna-som-lar-sig",
     date: "2027-01-01",
     title: "Fjädrar som ändrar sin styvhet när de skakas kan lära sig av omgivningen, helt utan el",

@@ -135,7 +135,7 @@ const NYHETER_ALL = [
       ],
       fragor: [
         "Skriv reaktionen $\\nu_\\mathrm{e} + {}^{40}\\mathrm{Ar} \\rightarrow {}^{40}\\mathrm{K} + \\mathrm{e}^-$ och kontrollera att både laddningen och antalet nukleoner är lika stora före och efter. Vilken nukleon i argonkärnan har bytts mot vilken?",
-        "Enligt studien gäller $E_\\nu = E_\\mathrm{e} + E_\\gamma + 1{,}5\\ \\mathrm{MeV}$. Varför kan inte hela neutrinons energi mätas i detektorn, och vart tar de 1,5&nbsp;MeV vägen?",
+        "Enligt studien gäller $E_\\nu = E_\\mathrm{e} + E_\\gamma + 1{,}5\\ \\mathrm{MeV}$. Varför kan inte hela neutrinons energi mätas i detektorn, och vart tar de 1,5 MeV vägen?",
         "Forskarna väntade sig 0,48 bakgrundshändelser men såg sex händelser. Varför räknas det ändå bara som belägg och inte som en upptäckt, och vad skulle krävas för att nå gränsen för en upptäckt?"
       ]
     },
@@ -334,7 +334,7 @@ const NYHETER_ALL = [
       fragor: [
         "En molekylvibration har energin $E = 0{,}29\\ \\mathrm{eV}$. Beräkna frekvensen och våglängden hos en foton med samma energi. I vilken del av det elektromagnetiska spektrumet ligger den?",
         "Om en bindning mellan två atomer ses som en fjäder gäller $f = \\dfrac{1}{2\\pi} \\cdot \\sqrt{\\dfrac{k}{m}}$. Varför svänger en bindning till en väteatom fortare än en bindning till en tyngre atom? Hur mycket ändras frekvensen ungefär om väteatomen byts mot deuterium, som har dubbelt så stor massa, om man räknar som om väteatomen svänger mot en orörlig molekyl?",
-        "Datorn gissade rätt i mer än 80&nbsp;procent av fallen för vissa lukter. Varför var det viktigt att forskarna tränade varje modell på lika många molekyler med och utan lukten? Vad hade en modell som alltid svarar nej fått för träffsäkerhet annars?"
+        "Datorn gissade rätt i mer än 80 procent av fallen för vissa lukter. Varför var det viktigt att forskarna tränade varje modell på lika många molekyler med och utan lukten? Vad hade en modell som alltid svarar nej fått för träffsäkerhet annars?"
       ]
     },
     body: [
@@ -394,8 +394,8 @@ const NYHETER_ALL = [
       ],
       fragor: [
         "Rött ljus har längre våglängd än blått. Varför tränger rött ljus djupare in i kroppen, fast blått ljus har mer energi per foton? Vilka två saker i vävnaden avgör hur långt ljuset kommer?",
-        "Med enbart absorption avtar intensiteten som $I = I_0 \\cdot e^{-\\mu_\\mathrm{a} \\cdot x}$. Räkna ut hur stor andel av ljuset som passerar ett muskellager på 0,48&nbsp;cm vid 450&nbsp;nm ($\\mu_\\mathrm{a} = 5{,}67\\ \\mathrm{cm^{-1}}$) och vid 650&nbsp;nm ($\\mu_\\mathrm{a} = 1{,}0\\ \\mathrm{cm^{-1}}$). Varför blir verkligheten ännu sämre för det blå ljuset när spridningen räknas med?",
-        "Forskarna betonar att deras detektor inte är ett öga. Vilka skillnader mellan detektorn i modellen och ett riktigt fosters öga kan göra att ljuset som fostret faktiskt ser blir större eller mindre än 0,138&nbsp;lux?"
+        "Med enbart absorption avtar intensiteten som $I = I_0 \\cdot e^{-\\mu_\\mathrm{a} \\cdot x}$. Räkna ut hur stor andel av ljuset som passerar ett muskellager på 0,48 cm vid 450 nm ($\\mu_\\mathrm{a} = 5{,}67\\ \\mathrm{cm^{-1}}$) och vid 650 nm ($\\mu_\\mathrm{a} = 1{,}0\\ \\mathrm{cm^{-1}}$). Varför blir verkligheten ännu sämre för det blå ljuset när spridningen räknas med?",
+        "Forskarna betonar att deras detektor inte är ett öga. Vilka skillnader mellan detektorn i modellen och ett riktigt fosters öga kan göra att ljuset som fostret faktiskt ser blir större eller mindre än 0,138 lux?"
       ]
     },
     body: [
@@ -1263,9 +1263,9 @@ const NYHETER_ALL = [
         { label: "Elektromagnetiska vågor och ljus", href: "katalog.html?id=fy2-4.1" }
       ],
       fragor: [
-        "Kameran tog 15&nbsp;000 bilder per sekund. Hur lång tid gick det mellan två bilder? Den lysande klumpen nära marken pulserade med en periodtid på omkring 311&nbsp;µs. Hur många bilder hann kameran ta under en pulsation, och vilken frekvens motsvarar periodtiden?",
+        "Kameran tog 15 000 bilder per sekund. Hur lång tid gick det mellan två bilder? Den lysande klumpen nära marken pulserade med en periodtid på omkring 311 µs. Hur många bilder hann kameran ta under en pulsation, och vilken frekvens motsvarar periodtiden?",
         "Efter huvudurladdningen kan en jämnare ström på tiotals till hundratals ampere flyta i blixtkanalen. Hur stor laddning flyttas om strömmen är $I = 100\\ \\mathrm{A}$ under $t = 0{,}10\\ \\mathrm{s}$?",
-        "Kameran såg ljus med våglängder mellan 290 och 370&nbsp;nm. Beräkna energin hos en foton med våglängden 337&nbsp;nm och jämför med en foton med våglängden 777&nbsp;nm, som ligger nära gränsen mellan synligt och infrarött ljus. Varför försvagas ultraviolett ljus mer än synligt ljus på vägen genom luften?"
+        "Kameran såg ljus med våglängder mellan 290 och 370 nm. Beräkna energin hos en foton med våglängden 337 nm och jämför med en foton med våglängden 777 nm, som ligger nära gränsen mellan synligt och infrarött ljus. Varför försvagas ultraviolett ljus mer än synligt ljus på vägen genom luften?"
       ]
     },
     body: [
@@ -1782,10 +1782,10 @@ const NYHETER_ALL = [
         { label: "Diffraktion och interferens", href: "katalog.html?id=fy2-2.14" }
       ],
       fragor: [
-        "Högtalarna sänder ut ultraljud med frekvensen 40&nbsp;kHz. Beräkna våglängden i luft, där ljudets hastighet är 343&nbsp;m/s.",
-        "Människans öra hör ljud upp till omkring 20&nbsp;kHz. Varför hör vi ingenting från röret, fast ljudet är starkare än från ett jetplan på nära håll?",
-        "Ljudtryckets amplitud mättes till som mest 6,2&nbsp;kPa. Hur många procent är det av lufttrycket, 101&nbsp;kPa?",
-        "Ett åtta centimeter långt rör drar omkring 50&nbsp;W. Hur mycket energi går åt om röret är igång i en timme? Svara i kilojoule.",
+        "Högtalarna sänder ut ultraljud med frekvensen 40 kHz. Beräkna våglängden i luft, där ljudets hastighet är 343 m/s.",
+        "Människans öra hör ljud upp till omkring 20 kHz. Varför hör vi ingenting från röret, fast ljudet är starkare än från ett jetplan på nära håll?",
+        "Ljudtryckets amplitud mättes till som mest 6,2 kPa. Hur många procent är det av lufttrycket, 101 kPa?",
+        "Ett åtta centimeter långt rör drar omkring 50 W. Hur mycket energi går åt om röret är igång i en timme? Svara i kilojoule.",
         "Varje högtalare skickar ut sin våg med en noga vald fördröjning. Förklara med hjälp av interferens varför ljudet kan bli mycket starkt längs en bestämd linje men svagt bredvid den."
       ]
     },
@@ -1842,10 +1842,10 @@ const NYHETER_ALL = [
         { label: "Verkningsgrad", href: "katalog.html?id=fy1-4.6" }
       ],
       fragor: [
-        "Motståndskraften från vattnet på en liten kula är $F = 6\\pi \\eta R v$. Beräkna kraften på en kula med radien 0,2&nbsp;µm som rör sig med 95&nbsp;µm/s i vatten, där $\\eta = 1{,}0 \\cdot 10^{-3}\\ \\mathrm{Pa \\cdot s}$.",
+        "Motståndskraften från vattnet på en liten kula är $F = 6\\pi \\eta R v$. Beräkna kraften på en kula med radien 0,2 µm som rör sig med 95 µm/s i vatten, där $\\eta = 1{,}0 \\cdot 10^{-3}\\ \\mathrm{Pa \\cdot s}$.",
         "Kulan i simuleringen håller en konstant fart fast droppen hela tiden trycker på den. Förklara med Newtons andra lag varför farten inte ökar.",
         "Med två lika stora droppar på motsatta sidor av kulan står den still. Förklara varför med hjälp av den resulterande kraften.",
-        "Hur lång sträcka skulle kulan hinna på en minut om den höll farten 95&nbsp;µm/s hela tiden? Jämför med en vanlig cell, som är omkring 10–100&nbsp;µm stor. (Enligt forskarnas uppskattning håller kulan samma riktning åtminstone några mikrometer, men hur långt till har de inte räknat ut.)"
+        "Hur lång sträcka skulle kulan hinna på en minut om den höll farten 95 µm/s hela tiden? Jämför med en vanlig cell, som är omkring 10–100 µm stor. (Enligt forskarnas uppskattning håller kulan samma riktning åtminstone några mikrometer, men hur långt till har de inte räknat ut.)"
       ]
     },
     body: [
@@ -1865,7 +1865,7 @@ const NYHETER_ALL = [
       { type: "h2", text: "Slösaktig men enkel" },
       { type: "p", html: "Mekanismen är långt ifrån energisnål. Enligt forskarnas uppskattning går bara omkring en tiomiljondel av energin som kinaset förbrukar till att driva kulan framåt. Resten går förlorad genom vattnets motstånd när proteinerna flyttas runt. Motorproteinet kinesin har som jämförelse en verkningsgrad som enligt olika uppskattningar ligger mellan omkring 20 och 60&nbsp;procent. Fördelen är i stället att det räcker med några få enkla ingredienser och ingen invecklad maskin." },
       { type: "p", html: "Forskarna simulerade också en droppe av fosfatas i stället för en kula. Den knuffades framåt på ett liknande sätt men långsammare, med 1,6&nbsp;µm/s, eftersom dropparna inte stöter bort varandra lika kraftigt som proteinerna och kulan gör. Det kan vara enklare att tillverka en sådan droppe i ett labb än att täcka en kula tätt med enzym." },
-      { type: "quote", html: "Det vore särskilt intressant att i en levande cell se en aktiv droppe knuffa ett föremål längs hela cellens längd.", cite: "Benjamin Sorkin och Ned Wingreen i <em>Physical Review X</em> (översatt från engelska)" },
+      { type: "quote", html: "Det vore särskilt intressant att i en levande cell se en aktiv droppe knuffa ett föremål längs hela cellens längd.", cite: "Benjamin Sorkin och Ned Wingreen i Physical Review X (översatt från engelska)" },
       { type: "p", html: "Forskarna skriver själva att modellen är enkel och skulle behöva förfinas för ett verkligt försök. Bland annat har de inte räknat med att vattnet som strömmar runt kulan för proteinerna med sig. Det tror de snarare gör farten för låg än för hög, eftersom proteinerna närmast kulan i verkligheten skulle följa med i strömningen. Nästa steg är att någon bygger systemet på riktigt." },
       { type: "fact", title: "Visste du?", items: [
         "En mikrometer (µm) är en tusendels millimeter. Kulorna som forskarna redovisar farter för var 0,4 och 1&nbsp;µm i diameter, i samma storlek som en liten bakterie.",
@@ -1901,9 +1901,9 @@ const NYHETER_ALL = [
         { label: "Elektromagnetiska vågor och ljus", href: "katalog.html?id=fy2-4.1" }
       ],
       fragor: [
-        "Ljuset i försöket har våglängden 4&nbsp;µm i vakuum. Beräkna frekvensen och periodtiden. Stämmer periodtiden med forskarnas 13&nbsp;femtosekunder?",
+        "Ljuset i försöket har våglängden 4 µm i vakuum. Beräkna frekvensen och periodtiden. Stämmer periodtiden med forskarnas 13 femtosekunder?",
         "Vid vanlig brytning mot en yta behåller ljuset sin frekvens men får en ny våglängd. Vid en tidsgräns är det tvärtom. Använd $v = f \\cdot \\lambda$ och $v = \\dfrac{c}{n}$ för att förklara varför frekvensen ökar när brytningsindex minskar.",
-        "Hur långt hinner ljuset i vakuum på 8&nbsp;femtosekunder? Jämför med tjockleken hos ett hårstrå, som är omkring 0,07&nbsp;mm."
+        "Hur långt hinner ljuset i vakuum på 8 femtosekunder? Jämför med tjockleken hos ett hårstrå, som är omkring 0,07 mm."
       ]
     },
     body: [
@@ -1955,8 +1955,8 @@ const NYHETER_ALL = [
         { label: "Bohrs atommodell och energinivåer", href: "katalog.html?id=fy2-4.8" }
       ],
       fragor: [
-        "Vismutsulfid börjar absorbera ljus vid fotonenergin 1,4&nbsp;eV. Vilken våglängd har en sådan foton? Ligger den inom det synliga området?",
-        "Beräkna $k_\\mathrm{B} \\cdot T$ i elektronvolt vid rumstemperatur, 295&nbsp;K, med Boltzmanns konstant $k_\\mathrm{B} = 1{,}38 \\cdot 10^{-23}\\ \\mathrm{J/K}$. Jämför med energiskillnaden 40&nbsp;meV mellan de två övergångarna i vismutsulfid. Varför spelar det roll att talen är ungefär lika stora?",
+        "Vismutsulfid börjar absorbera ljus vid fotonenergin 1,4 eV. Vilken våglängd har en sådan foton? Ligger den inom det synliga området?",
+        "Beräkna $k_\\mathrm{B} \\cdot T$ i elektronvolt vid rumstemperatur, 295 K, med Boltzmanns konstant $k_\\mathrm{B} = 1{,}38 \\cdot 10^{-23}\\ \\mathrm{J/K}$. Jämför med energiskillnaden 40 meV mellan de två övergångarna i vismutsulfid. Varför spelar det roll att talen är ungefär lika stora?",
         "Kirchhoff visade att en kropp som absorberar en viss strålning bra också sänder ut den bra. Tänk dig en kropp som absorberar bra men strålar dåligt, och som står i ett rum med samma temperatur som den själv. Vad skulle hända med kroppens temperatur, och varför går det inte ihop?"
       ]
     },
@@ -2088,9 +2088,9 @@ const NYHETER_ALL = [
         { label: "Vätsketryck", href: "katalog.html?id=fy1-5.3" }
       ],
       fragor: [
-        "Anta att ventilens resistans är 0,50&nbsp;kΩ i framriktningen och 40 gånger större i backriktningen. Hur stor spänning behövs för att driva strömmen 0,40&nbsp;mA genom ventilen åt vart och ett av hållen?",
+        "Anta att ventilens resistans är 0,50 kΩ i framriktningen och 40 gånger större i backriktningen. Hur stor spänning behövs för att driva strömmen 0,40 mA genom ventilen åt vart och ett av hållen?",
         "När vatten strömmar långsamt genom en Teslaventil är motståndet lika stort åt båda hållen. Ventilen börjar spärra först när strömningen är tillräckligt snabb. Vad säger Reynolds tal om skillnaden mellan långsam och snabb strömning, och varför spelar det roll här?",
-        "Resistansen i en metall ökar när temperaturen stiger, eftersom elektronerna oftare kolliderar med atomernas vibrationer. Använd samma tanke för att förklara varför ventilens effekt nästan försvinner när kristallen värms till 70&nbsp;K."
+        "Resistansen i en metall ökar när temperaturen stiger, eftersom elektronerna oftare kolliderar med atomernas vibrationer. Använd samma tanke för att förklara varför ventilens effekt nästan försvinner när kristallen värms till 70 K."
       ]
     },
     body: [
@@ -2155,8 +2155,8 @@ const NYHETER_ALL = [
         { label: "Faser och fasövergångar", href: "katalog.html?id=fy1-6.3" }
       ],
       fragor: [
-        "En curlingsten med massan 19&nbsp;kg glider på vågrät is med farten 2,0&nbsp;m/s. Anta att friktionstalet är 0,010. Hur stor är friktionskraften, och hur mycket värme bildas varje sekund i kontakten mellan stenen och isen?",
-        "Enligt studien sjunker friktionen kraftigt när något glider ungefär en millimeter med en fart över 0,1&nbsp;m/s. Hur lång tid tar det att glida en millimeter i den farten? Vad säger det om varför det är så lätt att halka när man tappar fotfästet?",
+        "En curlingsten med massan 19 kg glider på vågrät is med farten 2,0 m/s. Anta att friktionstalet är 0,010. Hur stor är friktionskraften, och hur mycket värme bildas varje sekund i kontakten mellan stenen och isen?",
+        "Enligt studien sjunker friktionen kraftigt när något glider ungefär en millimeter med en fart över 0,1 m/s. Hur lång tid tar det att glida en millimeter i den farten? Vad säger det om varför det är så lätt att halka när man tappar fotfästet?",
         "Forskarna påpekar att resultatet inte direkt gäller för metaller, som leder värme mycket bättre än sten och glas. Varför kan god värmeledning i det glidande föremålet påverka hur hal isen blir under det?"
       ]
     },
@@ -2626,7 +2626,7 @@ const NYHETER_ALL = [
     readingTime: "6 min",
     image: "nyheter/bilder/2026-11-24-turbulensen-som-tammer-sig-sjalv.jpg",
     imageAlt: "Vidvinkelbild från insidan av en tokamak. En tjock, lodrät pelare klädd med grå plattor står mitt i en ringformad kammare. Väggarna runt omkring är också täckta av plattor och har runda öppningar för mätinstrument.",
-    imageCredit: "Foto: EPFL (CC&nbsp;BY-SA&nbsp;4.0). Insidan av tokamaken TCV vid Swiss Plasma Center i Lausanne.",
+    imageCredit: "Foto: EPFL (CC BY-SA 4.0). Insidan av tokamaken TCV vid Swiss Plasma Center i Lausanne.",
     tags: ["plasmafysik", "fusion", "tokamak", "h-läge", "turbulens", "energiinneslutning", "iter", "sparc", "tcv", "epfl", "simulering", "magnetfält"],
     sources: [
       { name: "EPFL: Solving a 40-year puzzle in fusion energy (Nik Papageorgiou, 20 november 2026)", url: "https://actu.epfl.ch/news/solving-a-40-year-puzzle-in-fusion-energy/" },
@@ -2657,7 +2657,7 @@ const NYHETER_ALL = [
       { type: "p", html: "H-läget anses nödvändigt för att framtidens reaktorer ska ge mer energi än de förbrukar. Men det har varit svårt att säga hur mycket uppvärmning som krävs för att nå dit. Gränsen beror nämligen på flera saker på ett sätt som ingen teori har kunnat förklara samtidigt. Om tätheten i plasmat ökas sjunker först den effekt som krävs, men över en viss täthet stiger den igen. Gränsen beror också på åt vilket håll magnetfältet går runt ringen: åt ena hållet räcker ungefär halva effekten jämfört med åt det andra. Däremot spelar det ingen roll åt vilket håll den elektriska strömmen i plasmat går. Hittills har forskarna fått nöja sig med formler som anpassats till mätningar från många tokamaker." },
       { type: "h2", text: "Virvlarna skapar sina egna strömmar" },
       { type: "p", html: "Forskarna använde datorprogrammet GBS, som räknar ut hur plasmat i en tokamaks ytterkant rör sig i tre dimensioner, och körde det på superdatorer i Schweiz och Bulgarien. Simuleringen började i L-läge, med virvlar som förde ut värme mot kanten. Sedan ökades uppvärmningen plötsligt med ungefär 40&nbsp;procent." },
-      { type: "image", src: "nyheter/bilder/2026-11-24-turbulensen-som-tammer-sig-sjalv-2.jpg", alt: "Datorbild av en tokamak som skurits upp så att man ser två tvärsnitt av plasmat. I tvärsnitten syns röda och blå virvelmönster runt en droppformad kontur, och mönstren är tätast i plasmats ytterkant och nertill där konturen korsar sig själv. Mellan tvärsnitten syns plasmats yta randig i rött och blått.", caption: "Turbulensen i ytterkanten av ett tokamakplasma i en av forskarnas simuleringar. Virvlarna för värme och partiklar från det heta inre ut mot kanten.", credit: "Bild: EPFL/Brenno De Lucca (CC&nbsp;BY-SA&nbsp;4.0)" },
+      { type: "image", src: "nyheter/bilder/2026-11-24-turbulensen-som-tammer-sig-sjalv-2.jpg", alt: "Datorbild av en tokamak som skurits upp så att man ser två tvärsnitt av plasmat. I tvärsnitten syns röda och blå virvelmönster runt en droppformad kontur, och mönstren är tätast i plasmats ytterkant och nertill där konturen korsar sig själv. Mellan tvärsnitten syns plasmats yta randig i rött och blått.", caption: "Turbulensen i ytterkanten av ett tokamakplasma i en av forskarnas simuleringar. Virvlarna för värme och partiklar från det heta inre ut mot kanten.", credit: "Bild: EPFL/Brenno De Lucca (CC BY-SA 4.0)" },
       { type: "p", html: "Med magnetfältet åt det gynnsamma hållet hände samma sak som i de riktiga försöken. Efter en kort stund dämpades turbulensen i kanten, och tiden som plasmat höll kvar energin fördubblades. Den sjönk sedan något och stannade på ungefär en och en halv gång det ursprungliga värdet. Med magnetfältet åt andra hållet och samma effekt hände ingenting. Först när forskarna körde om simuleringen med ungefär dubbelt så stor uppvärmning som i L-läget gick också det plasmat över i H-läge." },
       { type: "p", html: "Simuleringarna visade vad som händer. Det är turbulensen själv som sätter igång ett flöde i plasmats ytterkant, där skikt som ligger bredvid varandra rör sig olika fort. Skillnaden i fart mellan skikten drar isär virvlarna innan de hinner bli stora och föra ut värme. När turbulensen dämpas blir det varmare i kanten, och då växer flödet ännu mer. Övergången förstärker alltså sig själv. När forskarna tog bort flödet ur simuleringen kom turbulensen tillbaka direkt." },
       { type: "p", html: "Det visade sig också att de små störningar i magnetfältet som plasmat självt orsakar måste vara med i räkningen. När forskarna räknade utan dem uteblev övergången helt." },
@@ -3897,7 +3897,7 @@ const NYHETER_ALL = [
     readingTime: "5 min",
     image: "nyheter/bilder/2026-11-03-stjarnan-som-kanner-halet-snurra.jpg",
     imageAlt: "Vintergatans ljusa band med mörka dammstråk sträcker sig över en stjärnklar natthimmel. En tunn orange laserstråle går från en stor, ljus teleskopbyggnad nere till höger upp mot bandets mitt. Längre bort syns två mindre teleskopbyggnader mot horisonten.",
-    imageCredit: "Foto: ESO/Y. Beletsky (CC&nbsp;BY&nbsp;4.0), beskuren. Bilden togs 2007 och visar Very Large Telescope, inte de observationer som studien bygger på.",
+    imageCredit: "Foto: ESO/Y. Beletsky (CC BY 4.0), beskuren. Bilden togs 2007 och visar Very Large Telescope, inte de observationer som studien bygger på.",
     tags: ["astronomi", "svart hål", "sagittarius a*", "vintergatan", "allmän relativitetsteori", "ramsläpning", "keplers lagar", "ellipsbana", "interferometri", "eso", "dubbelstjärna"],
     sources: [
       { name: "ESO: Fastest star in the Milky Way feels the rotation of our central black hole (pressmeddelande eso2612, 19 augusti 2026)", url: "https://www.eso.org/public/news/eso2612/" },
@@ -3935,11 +3935,11 @@ const NYHETER_ALL = [
       { type: "h2", text: "Fyra teleskop som arbetar som ett" },
       { type: "p", html: "S301 är ingen jättestjärna. På himlen lyser Betelgeuse i Orion ungefär två miljarder gånger starkare än S301, som forskarna tror är en vanlig stjärna mellan 1,1 och 1,5&nbsp;gånger så tung som solen. För att alls se den krävs instrumentet GRAVITY vid ESO:s Very Large Telescope i Chile, där ljuset från fyra teleskop med åtta meter stora speglar kombineras som i ett enda, mycket större teleskop. Tekniken kallas interferometri och ger 15&nbsp;gånger skarpare bilder än ett av teleskopen ensamt." },
       { type: "p", html: "Forskarna upptäckte stjärnan våren 2023, då den låg bara 15&nbsp;tusendels bågsekunder från hålet och var på väg utåt. De följde den 2024 och 2025, och med hjälp av den preliminära banan kunde de sedan hitta den i äldre bilder från 2021, och svagare i bilder från 2017. Sammanlagt har de 19&nbsp;lägen för stjärnan, och tillsammans ritar de upp en ellips." },
-      { type: "image", src: "nyheter/bilder/2026-11-03-stjarnan-som-kanner-halet-snurra-2.jpg", alt: "Fyra svarta rutor bredvid varandra med datum från 2021 till 2025. I varje ruta syns några orange ljusprickar, en vit prick märkt SgrA* och en tunn vit ellips. En liten prick märkt S301 ligger på ellipsen, på olika ställen i de olika rutorna. Under rutorna finns en liten ring märkt Neptune's orbit som skala.", caption: "GRAVITY-bilder från 2021, 2023, 2024 och 2025. S301 flyttar sig längs sin ellipsbana runt det svarta hålet (SgrA*). Den lilla ringen under bilderna visar hur stor Neptunus bana runt solen skulle vara i samma skala.", credit: "Bild: ESO/GRAVITY collaboration (CC&nbsp;BY&nbsp;4.0)" },
+      { type: "image", src: "nyheter/bilder/2026-11-03-stjarnan-som-kanner-halet-snurra-2.jpg", alt: "Fyra svarta rutor bredvid varandra med datum från 2021 till 2025. I varje ruta syns några orange ljusprickar, en vit prick märkt SgrA* och en tunn vit ellips. En liten prick märkt S301 ligger på ellipsen, på olika ställen i de olika rutorna. Under rutorna finns en liten ring märkt Neptune's orbit som skala.", caption: "GRAVITY-bilder från 2021, 2023, 2024 och 2025. S301 flyttar sig längs sin ellipsbana runt det svarta hålet (SgrA*). Den lilla ringen under bilderna visar hur stor Neptunus bana runt solen skulle vara i samma skala.", credit: "Bild: ESO/GRAVITY collaboration (CC BY 4.0)" },
       { type: "h2", text: "Rumtiden dras med i rotationen" },
       { type: "p", html: "Stjärnan S2, som går ett varv på 16&nbsp;år, har redan visat att Einsteins allmänna relativitetsteori stämmer nära hålet. Med GRAVITY har forskarna bland annat mätt att S2:s bana vrider sig ett litet stycke för varje varv, omkring 12&nbsp;bågminuter, alltså en femtedels grad. S301:s minsta avstånd till hålet är bara ungefär en tiondel av S2:s, och där blir effekten mycket större: banan vrider sig omkring två grader per varv, så att ellipsen har roterat ett helt varv efter ungefär 1&nbsp;600&nbsp;år." },
       { type: "p", html: "Det som gör S301 unik är ändå något annat. Enligt relativitetsteorin drar ett roterande svart hål med sig rumtiden runt omkring sig, ungefär som en sked som rörs runt i en burk honung. Fenomenet kallas ramsläpning eller Lense-Thirring-effekten, och det avtar mycket snabbt med avståndet. Därför har ingen känd stjärna kommit nära nog för att effekten ska gå att mäta inom rimlig tid. För S301 kan ramsläpningen vrida banan upp till ytterligare 0,11&nbsp;grader per varv, om hålet snurrar så fort det över huvud taget kan och rotationsaxeln ligger gynnsamt. Det är i samma storleksordning som den vridning av S2:s bana som redan har mätts." },
-      { type: "image", src: "nyheter/bilder/2026-11-03-stjarnan-som-kanner-halet-snurra-3.jpg", alt: "Ett blått rutnät som buktar ned och vrids runt en svart kula i mitten. En orange pil på kulans framsida visar att den roterar åt höger, och rutnätets linjer närmast kulan är vridna åt samma håll.", caption: "Konstnärlig bild av ramsläpning: ett roterande svart hål kröker rumtiden och vrider den med sig i rotationen.", credit: "Illustration: ESO/M. Kornmesser (CC&nbsp;BY&nbsp;4.0), beskuren" },
+      { type: "image", src: "nyheter/bilder/2026-11-03-stjarnan-som-kanner-halet-snurra-3.jpg", alt: "Ett blått rutnät som buktar ned och vrids runt en svart kula i mitten. En orange pil på kulans framsida visar att den roterar åt höger, och rutnätets linjer närmast kulan är vridna åt samma håll.", caption: "Konstnärlig bild av ramsläpning: ett roterande svart hål kröker rumtiden och vrider den med sig i rotationen.", credit: "Illustration: ESO/M. Kornmesser (CC BY 4.0), beskuren" },
       { type: "p", html: "Hur fort ett svart hål snurrar anges med ett tal $\\chi$ mellan 0, ingen rotation alls, och 1, den största rotation som relativitetsteorin tillåter. Forskarna har simulerat mätningar fram till 2035 och bedömer att det finns en rimlig chans att mäta Sagittarius A*:s rotation med hjälp av S301 inom ungefär tio år. I deras räkneexempel, där hålet snurrar maximalt, rotationsaxeln ligger gynnsamt och stjärnans hastighet mot oss också mäts med ett av de nya jätteteleskopen, bestäms $\\chi$ med en osäkerhet under 0,2 och rotationsaxelns riktning på ungefär 30&nbsp;grader när. Nästa gång S301 passerar hålet på nära håll är 2031." },
       { type: "quote", html: "För första gången skulle vi faktiskt kunna mäta rotationen hos ett supermassivt svart hål på ett mycket direkt sätt, och det vore ett viktigt test av Einsteins teori.", cite: "Stefan Gillessen, Max-Planck-institutet för utomjordisk fysik, en av de ledande forskarna bakom studien, i ESO:s pressmeddelande (översatt)" },
       { type: "h2", text: "Rester av ett stjärnpar som slets isär" },

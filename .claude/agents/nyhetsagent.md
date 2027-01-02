@@ -172,7 +172,10 @@ lärare. Kvalitet och korrekthet går alltid före tempo.
     vara intakt) och `node .claude/verify-nyheter-matte.js` (ingen formel i ett
     fält som visas som ren text, till exempel `title`, `deck` eller
     `research.citation`; formler går bra i `html`, faktarutans `items`,
-    bildtexter och `larare.fragor`). Öppna sedan `nyheter.html` + `nyheter.html?id=<nytt-id>` i en
+    bildtexter och `larare.fragor`). Samma skript ger fel på `&nbsp;` och
+    taggar i textfält som `larare.fragor`, `credit` och `cite`, där koden syns
+    bokstavligt: skriv literalt hårt mellanslag (U+00A0). Bygget i steg 8
+    vägrar köra tills felet är rättat; ta aldrig bort spärren. Öppna sedan `nyheter.html` + `nyheter.html?id=<nytt-id>` i en
     skärmdump för att se att artikeln och bilden renderar snyggt. Kontrollera
     samtidigt att artikelns svåra ord fått en prickad understrykning (ordlistan
     är inkopplad) och att rutan "Ordförklaringar" listar dem.

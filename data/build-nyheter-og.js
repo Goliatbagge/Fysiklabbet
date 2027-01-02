@@ -456,6 +456,11 @@ ${entries.join('\n')}
 
 // ── Bygg ───────────────────────────────────────────────────────────────────
 function build() {
+  // Spärr: synlig HTML-kod eller rå LaTeX i en artikel stoppar bygget, så att
+  // felet rättas innan artikeln kan publiceras (felet 2027-01-02).
+  require('child_process').execFileSync(process.execPath,
+    [path.join(ROOT, '.claude', 'verify-nyheter-matte.js')], { stdio: 'inherit' });
+
   const articles = loadArticles();
   fs.mkdirSync(OUT_DIR, { recursive: true });
 

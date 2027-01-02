@@ -1574,7 +1574,9 @@
         // renderare sätter med KaTeX; lägger du till ett sådant fält här,
         // lägg det också i MATTEFALT i verifieraren.
         function escHtml(s) {
-            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            // &nbsp; i källan blir ett riktigt hårt mellanslag, så att koden
+            // aldrig kan synas på skärmen (felet 2027-01-02).
+            return String(s).replace(/&nbsp;/g, '\u00a0').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         }
         function LararRuta({ l }) {
             const moment = l.moment || [];

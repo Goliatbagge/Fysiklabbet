@@ -45,3 +45,10 @@
 11:45:34  [svar] Claude avslutade med kod 0
 11:45:34  [svar] Inga obehandlade svar.
 11:45:34  [svar] === Nyhetsjobb: slut ===
+13:15:18  [imorgon] === Nyhetsjobb: start (2027-01-02) ===
+13:15:39  [imorgon] Dagens nyhet finns (förberedd i går).
+13:15:39  [imorgon] Startar Claude Code (headless, modell opus, nyckel)...
+13:16:03  [imorgon] Failed to authenticate. API Error: 401 OAuth access token has been revoked.
+13:16:03  [imorgon] Claude avslutade med kod 1
+13:16:04  [imorgon] FEL: Claude avslutade utan att skriva någon artikel för 2027-01-03.
+13:16:04  [imorgon] === Nyhetsjobb: slut ===

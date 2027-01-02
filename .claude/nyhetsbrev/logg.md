@@ -11,6 +11,30 @@ Format:
 - Teaser: <vad som utlovades inför nästa vecka>
 ```
 
+## 2027-01-03 — "Spräck ett vinglas med ljud, och stjärnfall i natt"
+- Status: UTKAST skrivet lördag 2027-01-02 (molnsession, före 08.00 svensk tid). Tänkt utskick söndag 2027-01-03
+  kl 06.00 svensk tid. **Kampanjen är INTE upplagd i EmailOctopus av molnsessionen** (Chrome saknas): kör
+  `/brev-till-octopus` lokalt om den inte läggs upp av testmejlsuppgiften. Nr 21. Bilderna i nyheter/brev/ pushades till main.
+- Preheader: "Plus sex blixtar från solen i en gruva och en urtidsdrake med namn efter ett metalband."
+- Brevperiod 2026-12-27 till 2027-01-02: sju artiklar, alla länkade. Söndagens artikel (01-03) sparas till nästa brev.
+  `verify-nyhetsbrev.js`, `verify-sprak.js` och `verify-nbsp-enhet.js` utan fel (längdvarning, drygt 700 ord).
+- Nyheter: 2027-01-02-argonet-som-fangade-solneutrinerna (hjälte), 2026-12-27-draken-som-neutronerna-hittade och
+  2026-12-29-ljuset-som-nar-livmodern (miniatyrer). Läs även: friktionen i glas (12-28, förra brevets teaser, infriad),
+  satelliten (12-31), lukten (12-30), fjädrarna (01-01).
+- Nytt på sajten: vinglaset (Sams beslut), ljudets hastighet i stål, vatten och luft (användarens önskemål), Från radio
+  till gamma (alla med skärmdump), sexton genomgångsfilmer (nio i ma1c kapitel 1, sju i fy2 kapitel 3 och 4). Utelämnat:
+  avsnittet Cirkelbana i magnetfält (plats, kan nämnas i nästa brev), ny version av resonansfilmen, interna ändringar.
+- Anslag: nyårshälsning och Kvadrantiderna. Veckans händelser (sökt 2027-01-02 för 3 till 9 januari): Kvadrantiderna har
+  maximum den 4 januari strax efter 03 UT, drygt 04 svensk tid, osäkerhet cirka 2,5 timmar, ZHR 80, tunn månskära,
+  nymåne 7 januari (IMO:s kalender 2027, EarthSky, Star Walk). Bortvalt: perihelium 3 januari, Venus, Jupiter och Mars
+  (vanliga fenomen). Supermånen 22 januari hör till ett senare brev.
+- Bilder: nyheter/brev/2027-01-03-{vinglas,ljudets-hastighet,radio-till-gamma,deap-hero,draken-thumb,fingrar-thumb}.jpg.
+  Skärmdumparna tagna i Chromium med biblioteken från npm via route() (CDN spärrade).
+- Veckans tips: rutan "För läraren" på nyhetsartiklarna (senast tipsad 2026-08-02, krok: terminsstarten).
+- Teaser: matematisk modell av kattens spinnande (Blyuss och Kyrychko, Phys. Rev. E), [BREVTEASER] i ko.md, ej
+  publicerat. Teasat 2027-01-03. OBS: teaserdatumet i ko.md, datumet i tips.md och bockningarna i planerat.md gjordes
+  inte (uppdraget tillät bara utkast, logg och bilder i commit).
+
 ## 2026-12-27 — "Få en oljedroppe att sväva, och en ensam stöt i mörkret"
 - Status: UTKAST skrivet lördag 2026-12-26 (molnsession, före 08.00 svensk tid). Tänkt utskick söndag 2026-12-27
   kl 06.00 svensk tid. **Kampanjen är INTE upplagd i EmailOctopus** (molnet saknar Chrome): kör

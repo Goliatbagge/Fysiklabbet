@@ -821,26 +821,50 @@ function kopplaSteg() {
    LJUDET — vågens frekvens flyttad ned till hörbart område
    ===================================================================== */
 let ljud = null;
+// En mjuk ton av bara rena sinustoner: grundton, en nästan likadan som ger en
+// långsam svävning, oktaven under och en svag oktav över (den hörs mest i basen,
+// så att låga toner går fram i små högtalare). Registret stannar under 600 Hz
+// och tonen blir svagare uppåt, eftersom örat är känsligare där.
+const TON_LAG = 100, TON_OKTAVER = 2.5, TON_VOLYM = 0.16;
+function byggTon(ac, mal) {
+  const filt = ac.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 900; filt.Q.value = 0.5;
+  const niva = ac.createGain(); niva.connect(filt); filt.connect(mal);
+  // kort, mörk efterklang som rundar av tonen
+  const n = Math.floor(ac.sampleRate * 1.8), rum = ac.createBuffer(2, n, ac.sampleRate);
+  for (let k = 0; k < 2; k++) {
+    const d = rum.getChannelData(k); let lp = 0;
+    for (let i = 0; i < n; i++) { lp += 0.12 * (Math.random() * 2 - 1 - lp); d[i] = lp * Math.pow(1 - i / n, 2.5) * Math.min(1, i / 600); }
+  }
+  const klang = ac.createConvolver(), kg = ac.createGain(); klang.buffer = rum; kg.gain.value = 0.35;
+  filt.connect(klang); klang.connect(kg); kg.connect(mal);
+  const del = [[1, 1], [1.0025, 0.3], [0.5, 0.35], [2, 0]].map(([k, v]) => {
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; g.gain.value = v;
+    o.connect(g); g.connect(niva); o.start(); return { o, g, k };
+  });
+  return (x, tid) => {
+    const ton = TON_LAG * Math.pow(2, x * TON_OKTAVER), nu = ac.currentTime;
+    const satt = (p, v) => { if (tid) p.setTargetAtTime(v, nu, tid); else p.value = v; };
+    del.forEach((d) => satt(d.o.frequency, ton * d.k));
+    satt(del[3].g.gain, 0.3 * (1 - x) * (1 - x));
+    satt(niva.gain, TON_VOLYM * Math.pow(TON_LAG / ton, 0.75));
+  };
+}
+const tonLage = (f) => klamp((Math.log10(f) - 4) / 25.6, 0, 1);
 $('ljudKnapp').addEventListener('click', () => {
   const pa = $('ljudKnapp').getAttribute('aria-pressed') !== 'true';
   $('ljudKnapp').setAttribute('aria-pressed', pa);
   if (pa && !ljud) {
     const ac = new (window.AudioContext || window.webkitAudioContext)();
     const ut = ac.createGain(); ut.gain.value = 0; ut.connect(ac.destination);
-    const filt = ac.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 2400; filt.connect(ut);
-    const o1 = ac.createOscillator(), o2 = ac.createOscillator(), g2 = ac.createGain();
-    o1.type = 'sine'; o2.type = 'triangle'; g2.gain.value = 0.25;
-    o1.connect(filt); o2.connect(g2); g2.connect(filt); o1.start(); o2.start();
-    ljud = { ac, ut, o1, o2 };
+    ljud = { ac, ut, satt: byggTon(ac, ut), x: null };
   }
-  if (ljud) { ljud.ac.resume(); ljud.ut.gain.setTargetAtTime(pa ? 0.07 : 0, ljud.ac.currentTime, 0.25); }
+  if (ljud) { ljud.ac.resume(); ljud.ut.gain.setTargetAtTime(pa ? 1 : 0, ljud.ac.currentTime, 0.5); }
 });
 function uppdateraLjud(f) {
   if (!ljud) return;
-  const x = klamp((Math.log10(f) - 4) / 25.6, 0, 1);
-  const ton = 65 * Math.pow(2, x * 4.6);
-  ljud.o1.frequency.setTargetAtTime(ton, ljud.ac.currentTime, 0.08);
-  ljud.o2.frequency.setTargetAtTime(ton / 2, ljud.ac.currentTime, 0.08);
+  const x = tonLage(f);
+  if (x === ljud.x) return;
+  ljud.satt(x, ljud.x === null ? 0 : 0.16); ljud.x = x;
 }
 
 /* =====================================================================

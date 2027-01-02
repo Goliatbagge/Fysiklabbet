@@ -15,6 +15,7 @@ Format:
 - Status: UTKAST skrivet lördag 2027-01-02 (molnsession, före 08.00 svensk tid). Tänkt utskick söndag 2027-01-03
   kl 06.00 svensk tid. **Kampanjen är INTE upplagd i EmailOctopus av molnsessionen** (Chrome saknas): kör
   `/brev-till-octopus` lokalt om den inte läggs upp av testmejlsuppgiften. Nr 21. Bilderna i nyheter/brev/ pushades till main.
+- Upplagd i EmailOctopus 2027-01-02 som "Nyhetsbrev nr 21 - 2027-01-03" (lokal session), testmejl skickat.
 - Preheader: "Plus sex blixtar från solen i en gruva och en urtidsdrake med namn efter ett metalband."
 - Brevperiod 2026-12-27 till 2027-01-02: sju artiklar, alla länkade. Söndagens artikel (01-03) sparas till nästa brev.
   `verify-nyhetsbrev.js`, `verify-sprak.js` och `verify-nbsp-enhet.js` utan fel (längdvarning, drygt 700 ord).

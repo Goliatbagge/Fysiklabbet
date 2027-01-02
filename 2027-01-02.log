@@ -58,3 +58,9 @@
 15:45:49  [svar] Claude avslutade med kod 0
 15:45:49  [svar] Inga obehandlade svar.
 15:45:49  [svar] === Nyhetsjobb: slut ===
+19:15:02  [svar] === Nyhetsjobb: start (2027-01-02) ===
+19:15:06  [svar] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+19:15:52  [svar] Checked the three review threads from the last 4 days (2026-12-30, 2026-12-31, 2027-01-01) — each has only the job's own outgoing message (marked FL-JOBB) and no owner reply; all three are now in Trash, which counts as approved without needing a confirmation reply. A fourth thread (GitHub issue #41 about a missing article for 2027-01-03) doesn't match the review-email subject pattern, so it was ignored. No unprocessed reply found. Wrote `SVAR: NONE` to `svar-besked.txt`.
+19:15:52  [svar] Claude avslutade med kod 0
+19:15:52  [svar] Inga obehandlade svar.
+19:15:52  [svar] === Nyhetsjobb: slut ===

@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Fri, 01 Jan 2027 19:51:51 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 01:20:16 GMT</lastBuildDate>
+    <item>
+      <title>Drygt tre ton flytande argon djupt nere i en gruva har fångat neutriner från solen på ett nytt sätt</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2027-01-02-argonet-som-fangade-solneutrinerna</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2027-01-02-argonet-som-fangade-solneutrinerna</guid>
+      <pubDate>Sat, 02 Jan 2027 04:00:00 GMT</pubDate>
+      <category>Partikelfysik</category>
+      <description>Detektorn DEAP-3600 byggdes för att leta efter mörk materia. När forskarna gick igenom drygt tre års mätningar hittade de sex händelser som passar med att en neutrino från solen slagit ned i en argonkärna och gjort om den till kalium. Bakgrunden väntades ge ungefär en halv sådan händelse. Det är det första belägget för att flytande argon kan fånga solneutriner på det här sättet.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2027-01-02-argonet-som-fangade-solneutrinerna.jpg" length="407736" type="image/jpeg"/>
+    </item>
     <item>
       <title>Fjädrar som ändrar sin styvhet när de skakas kan lära sig av omgivningen, helt utan el</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2027-01-01-fjadrarna-som-lar-sig</link>
@@ -177,15 +186,6 @@
       <category>Strömningslära</category>
       <description>När ett provrör med silikonolja faller 12,5 centimeter och slår i en hård platta skjuter en tunn stråle upp ur vätskeytan. Forskare i Japan och Storbritannien har filmat hur strålen sedan får sällskap av tunna vätskeväggar som formar sig till en krona, och kronorna tycks hänga ihop med ångbubblor som bildas och klappar ihop nere i vätskan.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-14-kronan-i-provroret.jpg" length="108404" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Nästan en miljard mätningar visar hur elnätets takt hålls kvar vid 50 hertz</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-13-elnatets-frekvens</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-13-elnatets-frekvens</guid>
-      <pubDate>Sun, 13 Dec 2026 04:00:00 GMT</pubDate>
-      <category>Ellära</category>
-      <description>Växelspänningen i elnätet ska svänga 50 gånger per sekund, men frekvensen vandrar hela tiden en aning upp och ner. Forskare har mätt den tio gånger i sekunden i Storbritannien och Sydafrika under ett halvår. Deras modell förklarar varför vissa avvikelser är vanligare än andra: topparna i mätningarna ligger där en kraftigare reglering tar vid.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-13-elnatets-frekvens.jpg" length="143759" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

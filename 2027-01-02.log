@@ -8,3 +8,10 @@
 03:15:13  [idag] Larmet skickat till GitHub (Nyhetsjobb-larm).
 03:15:13  [idag] FEL: Claude avslutade utan att skriva någon artikel för 2027-01-03.
 03:15:13  [idag] === Nyhetsjobb: slut ===
+03:20:02  [imorgon] === Nyhetsjobb: start (2027-01-02) ===
+03:20:03  [imorgon] Dagens nyhet finns (förberedd i går).
+03:20:03  [imorgon] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:07  [imorgon] Failed to authenticate. API Error: 401 OAuth access token has been revoked.
+03:20:08  [imorgon] Claude avslutade med kod 1
+03:20:08  [imorgon] FEL: Claude avslutade utan att skriva någon artikel för 2027-01-03.
+03:20:08  [imorgon] === Nyhetsjobb: slut ===
